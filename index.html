@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SC tweaks — Squiddy 4.0 · Isolated Instagram, Facebook, X, Reddit, TikTok &amp; Private Browser containers on one iPhone</title>
+<meta name="description" content="Squiddy 4.0 by SC tweaks: run as many Instagram, Facebook, X, Reddit, TikTok and browser accounts as you need from one iPhone. Every container looks like a different phone, with its own identity, proxy, location and language.">
+<meta name="theme-color" content="#05060b">
+<link rel="icon" href="/squiddy-icon.png">
+<link rel="stylesheet" href="/marketing.css">
+</head>
+<body>
+
+<header id="site-header" class="header">
+  <div class="container header__inner">
+    <a class="brand" href="/" aria-label="SC tweaks, Squiddy 4.0 home">
+      <img class="brand__icon" src="/squiddy-icon.png" width="28" height="28" alt="">
+      <span class="brand__name">SC tweaks<span class="brand__dot">.</span></span>
+      <span class="brand__badge">Squiddy 4.0</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#video">Video</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#plans">Pricing</a>
+      <a href="#compatibility">Compatibility</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn--primary btn--sm header__cta" href="https://t.me/sctweaksinfo" target="_blank" rel="noopener">Join @sctweaksinfo ↗</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 1. Hero + promo video -->
+  <section id="hero" class="hero" aria-labelledby="hero-title">
+    <div class="container hero__inner">
+      <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Squiddy 4.0 · Instagram, Facebook, X, Reddit, TikTok &amp; Private Browser Isolation</p>
+      <h1 id="hero-title" class="hero__title"><span class="hero__line">One iPhone.</span> <span class="hero__line hero__line--accent">Infinite virtual iPhones.</span></h1>
+      <p class="hero__lead">Run as many Instagram, Facebook, X, Reddit, TikTok and browser accounts as you need from one iPhone. Every container looks like a different phone: its own identity, proxy, location and language.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#plans">View Pricing ↓</a>
+        <a class="btn btn--ghost" href="https://t.me/sctweaksinfo" target="_blank" rel="noopener">Join @sctweaksinfo ↗</a>
+      </div>
+    </div>
+
+    <div id="video" class="container promo">
+      <div class="promo__glow" aria-hidden="true"></div>
+      <div class="promo__frame">
+        <video id="promo-video" src="/squiddy-promo.mp4" poster="/squiddy-promo-poster.jpg" playsinline preload="metadata" controls></video>
+        <button id="promo-overlay" class="promo__overlay" type="button" aria-label="Play the promo video: Watch Squiddy 4.0 in action">
+          <span class="promo__play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" focusable="false"><path d="M8 5.5v13c0 .8.9 1.3 1.6.9l10-6.5c.6-.4.6-1.4 0-1.8l-10-6.5c-.7-.4-1.6.1-1.6.9z"/></svg>
+          </span>
+          <span class="promo__pill">Watch Squiddy 4.0 in action</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Orbiting iPhones showcase -->
+  <section id="showcase" class="showcase" aria-labelledby="showcase-title">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="kicker">Live isolation</p>
+        <h2 id="showcase-title" class="h2">Every container is a separate iPhone.</h2>
+        <p class="section-head__lead">Tap a container to inspect it. Each one keeps its own identity, proxy, location and language, and opens from the normal Home Screen icons.</p>
+      </div>
+
+      <div class="orbit" data-paused="false" data-active="1">
+        <div class="orbit__sky">
+          <div class="orbit__stars" aria-hidden="true"></div>
+          <div class="orbit__sun" aria-hidden="true"></div>
+          <div class="orbit__stage">
+            <figure class="phone">
+              <span class="phone__notch" aria-hidden="true"></span>
+              <div class="phone__screen">
+                <img src="/squiddy-app-screen.png" width="768" height="1696" alt="Squiddy 4.0 on an iPhone: the Containers screen with four saved virtual iPhones" decoding="async">
+              </div>
+              <span class="phone__glass" aria-hidden="true"></span>
+              <figcaption class="sr-only">Squiddy 4.0 app screen</figcaption>
+            </figure>
+            <div id="container-track" class="orbit__ring" role="group" aria-label="Containers">
+              <div class="orbit__path orbit__path--1" aria-hidden="true"></div>
+              <div class="orbit__path orbit__path--2" aria-hidden="true"></div>
+              <div class="orbit__path orbit__path--3" aria-hidden="true"></div>
+              <div class="orbit__path orbit__path--4" aria-hidden="true"></div>
+              <div class="orbit__spin orbit__spin--1">
+                <div class="ccard">
+                  <button class="ccard__btn" type="button" data-container="1" data-model="iPhone 14 Pro · iOS 18.3" data-city="Miami, US" data-proxy="Mobile SOCKS5" data-tz="America/New_York" data-carrier="T-Mobile US" data-lang="EN-US" aria-pressed="true">
+                    <span class="ccard__face">
+                      <span class="ccard__orb" aria-hidden="true"><span class="orb__halo"></span><span class="orb__body"><span class="orb__tex"></span><span class="orb__shade"></span></span><span class="ccard__num">01</span></span>
+                      <span class="ccard__tag"><span class="sr-only">Container 01 · <span class="ccard__status">ACTIVE</span></span><span class="ccard__model">iPhone 14 Pro</span><span class="ccard__meta">Miami, US</span></span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+              <div class="orbit__spin orbit__spin--2">
+                <div class="ccard">
+                  <button class="ccard__btn" type="button" data-container="2" data-model="iPhone 13 Pro" data-city="London, UK" data-proxy="ISP SOCKS5" data-tz="Europe/London" data-carrier="EE 5G" data-lang="EN-GB" aria-pressed="false">
+                    <span class="ccard__face">
+                      <span class="ccard__orb" aria-hidden="true"><span class="orb__halo"></span><span class="orb__ring orb__ring--back"></span><span class="orb__body"><span class="orb__tex"></span><span class="orb__shade"></span></span><span class="orb__ring orb__ring--front"></span><span class="ccard__num">02</span></span>
+                      <span class="ccard__tag"><span class="sr-only">Container 02 · <span class="ccard__status">ISOLATED</span></span><span class="ccard__model">iPhone 13 Pro</span><span class="ccard__meta">London, UK</span></span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+              <div class="orbit__spin orbit__spin--3">
+                <div class="ccard">
+                  <button class="ccard__btn" type="button" data-container="3" data-model="iPhone 15 Pro" data-city="Los Angeles, US" data-proxy="HTTP" data-tz="America/Los_Angeles" data-carrier="AT&amp;T 5G" data-lang="EN-US" aria-pressed="false">
+                    <span class="ccard__face">
+                      <span class="ccard__orb" aria-hidden="true"><span class="orb__halo"></span><span class="orb__body"><span class="orb__tex"></span><span class="orb__shade"></span></span><span class="ccard__num">03</span></span>
+                      <span class="ccard__tag"><span class="sr-only">Container 03 · <span class="ccard__status">ISOLATED</span></span><span class="ccard__model">iPhone 15 Pro</span><span class="ccard__meta">Los Angeles, US</span></span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+              <div class="orbit__spin orbit__spin--4">
+                <div class="ccard">
+                  <button class="ccard__btn" type="button" data-container="4" data-model="iPhone 14" data-city="Berlin, DE" data-proxy="Mobile SOCKS5" data-tz="Europe/Berlin" data-carrier="Telekom.de" data-lang="DE-DE" aria-pressed="false">
+                    <span class="ccard__face">
+                      <span class="ccard__orb" aria-hidden="true"><span class="orb__halo"></span><span class="orb__body"><span class="orb__tex"></span><span class="orb__shade"></span></span><span class="ccard__num">04</span></span>
+                      <span class="ccard__tag"><span class="sr-only">Container 04 · <span class="ccard__status">ISOLATED</span></span><span class="ccard__model">iPhone 14</span><span class="ccard__meta">Berlin, DE</span></span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+              <div class="orbit__spin orbit__spin--m1" aria-hidden="true"><div class="moon"><span class="moon__dot"></span></div></div>
+              <div class="orbit__spin orbit__spin--m2" aria-hidden="true"><div class="moon"><span class="moon__dot"></span></div></div>
+              <div class="orbit__spin orbit__spin--m3" aria-hidden="true"><div class="moon"><span class="moon__dot"></span></div></div>
+              <div class="orbit__spin orbit__spin--m4" aria-hidden="true"><div class="moon"><span class="moon__dot"></span></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="telemetry" class="telemetry" aria-live="polite">
+          <span class="telemetry__dot" aria-hidden="true"></span>
+          <span class="telemetry__label">Active</span>
+          <span class="telemetry__text">Container 01 · iPhone 14 Pro · iOS 18.3 · Miami, US · Mobile SOCKS5 · America/New_York · T-Mobile US</span>
+        </div>
+      </div>
+
+      <ul class="proof" aria-label="What is isolated">
+        <li class="proof__item">
+          <svg class="proof__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span><b>Apps:</b> IG, FB, X, Reddit, TikTok &amp; Private Browser</span>
+        </li>
+        <li class="proof__item">
+          <svg class="proof__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
+          <span><b>Identity:</b> Model, Serial &amp; IDFV</span>
+        </li>
+        <li class="proof__item">
+          <svg class="proof__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>
+          <span><b>Network:</b> Mobile + ISP + Auto Geo</span>
+        </li>
+        <li class="proof__item">
+          <svg class="proof__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5.5c0 4.3-3 8.1-7 9.5-4-1.4-7-5.2-7-9.5V6l7-3z"/><path d="M9.2 12.2l1.9 1.9 3.7-3.9"/></svg>
+          <span><b>Shield:</b> Green Shield · EXIF · No WebRTC</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. Isolation architecture -->
+  <section id="architecture" class="section arch" data-step="1" aria-labelledby="architecture-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Isolation architecture</p>
+        <h2 id="architecture-title" class="h2">The most advanced isolation on iPhone.</h2>
+        <p class="section-head__lead">Squiddy 4.0 handles all 80 device identifiers per container, across identity, network, location, privacy and app storage. Nothing is left to leak, every account sees one consistent phone, and you switch in one tap.</p>
+      </div>
+
+      <ul class="stats" aria-label="Isolation in numbers">
+        <li class="stat"><span class="stat__num">80</span><span class="stat__label">device identifiers handled per container</span></li>
+        <li class="stat"><span class="stat__num">5</span><span class="stat__label">isolation layers around every account</span></li>
+        <li class="stat"><span class="stat__num">0</span><span class="stat__label">identifiers shared between containers</span></li>
+      </ul>
+
+      <div class="arch__grid">
+        <div class="walls" aria-hidden="true">
+          <div class="walls__scene">
+            <div class="wall wall--5"><span class="wall__bars"></span><span class="wall__glow"></span><span class="wall__scan"></span></div>
+            <div class="wall wall--4"><span class="wall__bars"></span><span class="wall__glow"></span><span class="wall__scan"></span></div>
+            <div class="wall wall--3"><span class="wall__bars"></span><span class="wall__glow"></span><span class="wall__scan"></span></div>
+            <div class="wall wall--2"><span class="wall__bars"></span><span class="wall__glow"></span><span class="wall__scan"></span></div>
+            <div class="wall wall--1"><span class="wall__bars"></span><span class="wall__glow"></span><span class="wall__scan"></span></div>
+            <span class="wall-tag wall-tag--1">Identity</span>
+            <span class="wall-tag wall-tag--2">Network</span>
+            <span class="wall-tag wall-tag--3">Location</span>
+            <span class="wall-tag wall-tag--4">Shield</span>
+            <span class="wall-tag wall-tag--5">Sandbox</span>
+            <div class="core">
+              <span class="core__tiles"><span class="core__tile core__tile--ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></span><span class="core__tile core__tile--fb"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M15.8 3.2h-2.4c-2.6 0-4.3 1.6-4.3 4.3v2.4H6.5v3.4h2.6V21h3.6v-7.7h2.7l.5-3.4h-3.2V7.8c0-.9.3-1.5 1.6-1.5h1.5V3.2z"/></svg></span><span class="core__tile core__tile--x"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.9 2h3.4l-7.5 8.6L23.6 22h-6.9l-5.4-7.1L5.1 22H1.7l8-9.2L1.3 2h7.1l4.9 6.5L18.9 2zm-1.2 18h1.9L7.1 3.9H5.1L17.7 20z"/></svg></span><span class="core__tile core__tile--reddit"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true" focusable="false"><path d="M17.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/></svg></span><span class="core__tile core__tile--tiktok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></span><span class="core__tile core__tile--web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span></span>
+              <span class="core__label">Container 01</span>
+            </div>
+            <div class="fly fly--1 fly--w1"><span class="fly__body"><span class="fly__dot"></span><span class="fly__up"><span class="fly__label">Fingerprint</span></span></span></div>
+            <div class="fly fly--2 fly--w1"><span class="fly__body"><span class="fly__dot"></span><span class="fly__up"><span class="fly__label">IDFV</span></span></span></div>
+            <div class="fly fly--3 fly--w2"><span class="fly__body"><span class="fly__dot"></span><span class="fly__up"><span class="fly__label">Real IP</span></span></span></div>
+            <div class="fly fly--4 fly--w2"><span class="fly__body"><span class="fly__dot"></span><span class="fly__up"><span class="fly__label">WebRTC</span></span></span></div>
+            <div class="fly fly--5 fly--w3"><span class="fly__body"><span class="fly__dot"></span><span class="fly__up"><span class="fly__label">GPS</span></span></span></div>
+            <div class="fly fly--6 fly--w3"><span class="fly__body"><span class="fly__dot"></span><span class="fly__up"><span class="fly__label">Timezone</span></span></span></div>
+            <div class="fly fly--7 fly--w4"><span class="fly__body"><span class="fly__dot"></span><span class="fly__up"><span class="fly__label">Ban risk</span></span></span></div>
+            <div class="fly fly--8 fly--w4"><span class="fly__body"><span class="fly__dot"></span><span class="fly__up"><span class="fly__label">IP overlap</span></span></span></div>
+            <div class="fly fly--9 fly--w5"><span class="fly__body"><span class="fly__dot"></span><span class="fly__up"><span class="fly__label">EXIF</span></span></span></div>
+            <div class="fly fly--10 fly--w5"><span class="fly__body"><span class="fly__dot"></span><span class="fly__up"><span class="fly__label">Cookies</span></span></span></div>
+            <div class="zap zap--1 fly--w1"><span class="zap__flash"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" focusable="false"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></span></div>
+            <div class="zap zap--2 fly--w1"><span class="zap__flash"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" focusable="false"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></span></div>
+            <div class="zap zap--3 fly--w2"><span class="zap__flash"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" focusable="false"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></span></div>
+            <div class="zap zap--4 fly--w2"><span class="zap__flash"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" focusable="false"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></span></div>
+            <div class="zap zap--5 fly--w3"><span class="zap__flash"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" focusable="false"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></span></div>
+            <div class="zap zap--6 fly--w3"><span class="zap__flash"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" focusable="false"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></span></div>
+            <div class="zap zap--7 fly--w4"><span class="zap__flash"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" focusable="false"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></span></div>
+            <div class="zap zap--8 fly--w4"><span class="zap__flash"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" focusable="false"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></span></div>
+            <div class="zap zap--9 fly--w5"><span class="zap__flash"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" focusable="false"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></span></div>
+            <div class="zap zap--10 fly--w5"><span class="zap__flash"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" focusable="false"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></span></div>
+            <div class="arc arc--1 arc--w1"></div>
+            <div class="arc arc--2 arc--w1"></div>
+            <div class="arc arc--3 arc--w2"></div>
+            <div class="arc arc--4 arc--w2"></div>
+            <div class="arc arc--5 arc--w3"></div>
+            <div class="arc arc--6 arc--w3"></div>
+            <div class="arc arc--7 arc--w4"></div>
+            <div class="arc arc--8 arc--w4"></div>
+            <div class="arc arc--9 arc--w5"></div>
+            <div class="arc arc--10 arc--w5"></div>
+          </div>
+        </div>
+
+        <div class="arch__caption" aria-live="polite">
+          <p class="arch__caption-title" id="arch-caption-title">Saved Virtual iPhone Identity</p>
+          <p class="arch__caption-text" id="arch-caption-text">Every container carries a unique model, serial and IDFV, plus its own per-container app language. The identity is reboot-persistent, so it stays exactly where you left it.</p>
+        </div>
+
+        <ol class="layers" id="arch-layers" aria-label="Isolation layers">
+          <li class="layer">
+            <button class="layer__btn" type="button" data-layer="1" aria-pressed="true">
+              <span class="layer__icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3M9.5 8h5M9.5 11h3"/></svg></span>
+              <span class="layer__body">
+                <span class="layer__num">01 · Identity</span>
+                <span class="layer__title">Saved Virtual iPhone Identity</span>
+                <span class="layer__text">Every container carries a unique model, serial and IDFV, plus its own per-container app language. The identity is reboot-persistent, so it stays exactly where you left it.</span>
+                <ul class="chips" aria-label="Details"><li>Unique model</li><li>Serial</li><li>IDFV</li><li>App language</li><li>Reboot-persistent</li></ul>
+              </span>
+            </button>
+          </li>
+          <li class="layer">
+            <button class="layer__btn" type="button" data-layer="2" aria-pressed="false">
+              <span class="layer__icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="1.6" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="10" cy="17" r="1.6" fill="currentColor" stroke="none"/></svg></span>
+              <span class="layer__body">
+                <span class="layer__num">02 · Network</span>
+                <span class="layer__title">Mobile &amp; ISP Proxies + Fake-IP DNS</span>
+                <span class="layer__text">SOCKS5 &amp; HTTP/HTTPS. Rotate one mobile proxy across many containers, or bind an ISP proxy 1-to-1. WebRTC disabled.</span>
+                <ul class="chips" aria-label="Details"><li>SOCKS5</li><li>HTTP/HTTPS</li><li>Fake-IP DNS</li><li>No WebRTC</li></ul>
+              </span>
+            </button>
+          </li>
+          <li class="layer">
+            <button class="layer__btn" type="button" data-layer="3" aria-pressed="false">
+              <span class="layer__icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 21s-6-5.3-6-10.5a6 6 0 0 1 12 0C18 15.7 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg></span>
+              <span class="layer__body">
+                <span class="layer__num">03 · Location</span>
+                <span class="layer__title">Automatic Match Proxy Location</span>
+                <span class="layer__text">GPS, timezone, carrier &amp; locale are automatically aligned to the active proxy. Change the proxy and the whole device story follows.</span>
+                <ul class="chips" aria-label="Details"><li>GPS</li><li>Timezone</li><li>Carrier</li><li>Locale</li></ul>
+              </span>
+            </button>
+          </li>
+          <li class="layer">
+            <button class="layer__btn" type="button" data-layer="4" aria-pressed="false">
+              <span class="layer__icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3l7 3v5.5c0 4.3-3 8.1-7 9.5-4-1.4-7-5.2-7-9.5V6l7-3z"/><path d="M9.2 12.2l1.9 1.9 3.7-3.9"/></svg></span>
+              <span class="layer__body">
+                <span class="layer__num">04 · Shield</span>
+                <span class="layer__title">Green Shield &amp; Ban/Leak Checker</span>
+                <span class="layer__text">A real-time 4-pillar isolation health check with a 72h IP overlap guard. Live 1-tap verification before you log in.</span>
+                <ul class="chips" aria-label="Details"><li>4-pillar check</li><li>72h IP overlap guard</li><li>1-tap verify</li></ul>
+              </span>
+            </button>
+          </li>
+          <li class="layer">
+            <button class="layer__btn" type="button" data-layer="5" aria-pressed="false">
+              <span class="layer__icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg></span>
+              <span class="layer__body">
+                <span class="layer__num">05 · Sandbox</span>
+                <span class="layer__title">Isolated Sandboxes, Keychain &amp; EXIF Privacy</span>
+                <span class="layer__text">Independent app copies with exclusive Keychain groups. Photo and video EXIF is stripped before anything leaves the container.</span>
+                <ul class="chips" aria-label="Details"><li>Sandboxes</li><li>Keychain groups</li><li>EXIF stripped</li></ul>
+              </span>
+            </button>
+          </li>
+        </ol>
+      </div>
+
+      <article class="card highlight">
+        <div class="highlight__copy">
+          <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M8 3.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6L8 9.5l-2.4 1.2.5-2.6L4.2 6.3l2.6-.4L8 3.5z"/><rect x="3" y="14" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.8"/></svg></span>
+          <h3 class="card__title card__title--lg">1-Tap Templates &amp; Native Home Screen Workflow</h3>
+          <p class="card__text">Activate any container in one tap, then open the normal Home Screen app icons. No launcher, no detour: Instagram, Facebook, X, Reddit, TikTok and the Private Browser open exactly as they always do, inside the container you picked.</p>
+        </div>
+        <div class="highlight__visual" aria-hidden="true">
+          <div class="home">
+            <span class="home__app"><span class="home__tile home__tile--ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></span><span class="home__label">Instagram</span></span>
+            <span class="home__app"><span class="home__tile home__tile--fb"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M15.8 3.2h-2.4c-2.6 0-4.3 1.6-4.3 4.3v2.4H6.5v3.4h2.6V21h3.6v-7.7h2.7l.5-3.4h-3.2V7.8c0-.9.3-1.5 1.6-1.5h1.5V3.2z"/></svg></span><span class="home__label">Facebook</span></span>
+            <span class="home__app"><span class="home__tile home__tile--x"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.9 2h3.4l-7.5 8.6L23.6 22h-6.9l-5.4-7.1L5.1 22H1.7l8-9.2L1.3 2h7.1l4.9 6.5L18.9 2zm-1.2 18h1.9L7.1 3.9H5.1L17.7 20z"/></svg></span><span class="home__label">X</span></span>
+            <span class="home__app"><span class="home__tile home__tile--reddit"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true" focusable="false"><path d="M17.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/></svg></span><span class="home__label">Reddit</span></span>
+            <span class="home__app"><span class="home__tile home__tile--tiktok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></span><span class="home__label">TikTok</span></span>
+            <span class="home__app"><span class="home__tile home__tile--web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span class="home__label">Browser</span></span>
+          </div>
+          <div class="home__active"><span class="home__active-dot"></span>Container 02 · London, UK · active</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4. Workflow -->
+  <section id="workflow" class="section section--tight" aria-labelledby="workflow-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Workflow</p>
+        <h2 id="workflow-title" class="h2">From fresh setup to an active container in minutes.</h2>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step__num">01</span>
+          <h3 class="step__title">01 · Create or 1-Tap Template</h3>
+          <p class="step__text">Create a container from scratch, or pick a template: US Flagship, EU / UK Realistic, Everyday Mix.</p>
+        </li>
+        <li class="step">
+          <span class="step__num">02</span>
+          <h3 class="step__title">02 · Attach Mobile / ISP Proxy &amp; Auto Geo</h3>
+          <p class="step__text">Attach a mobile or ISP proxy. GPS, timezone, carrier and locale match it automatically.</p>
+        </li>
+        <li class="step">
+          <span class="step__num">03</span>
+          <h3 class="step__title">03 · Activate &amp; Open Normally</h3>
+          <p class="step__text">Tap Activate, go to the Home Screen and open Instagram, Facebook, X, Reddit, TikTok or the Private Browser like any other app.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. Pricing -->
+  <section id="plans" class="section pricing" data-billing="lifetime" aria-labelledby="plans-title">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="kicker">Pricing</p>
+        <h2 id="plans-title" class="h2">Simple per-iPhone pricing that scales cleanly.</h2>
+        <p class="section-head__lead">One license per physical iPhone, unlimited containers on each. Lifetime or monthly: there is a plan for everyone.</p>
+      </div>
+
+      <div id="billing-toggle" class="toggle" role="group" aria-label="Billing">
+        <button class="toggle__btn" type="button" data-billing="lifetime" aria-pressed="true">Lifetime <span class="toggle__badge">Best value</span></button>
+        <button class="toggle__btn" type="button" data-billing="monthly" aria-pressed="false">Monthly <span class="toggle__hint">from $69/mo</span></button>
+      </div>
+      <p class="toggle__note">Pay once and own it for good, or go month to month. Same features either way.</p>
+
+      <div class="plans">
+        <article class="plan">
+          <header class="plan__head">
+            <h3 class="plan__name">1 iPhone</h3>
+            <p class="plan__tag">Starter</p>
+          </header>
+          <p class="plan__price">
+            <span class="plan__amount plan__lt">$199</span><span class="plan__amount plan__mo">$69</span>
+            <span class="plan__period plan__lt">once</span><span class="plan__period plan__mo">/ month</span>
+          </p>
+          <p class="plan__was plan__alt"><span class="plan__lt">or $69 / month</span><span class="plan__mo">or $199 once, lifetime</span></p>
+          <ul class="plan__list">
+            <li>Unlimited containers on 1 iPhone</li>
+            <li>IG, FB, X, Reddit, TikTok &amp; Private Browser isolation</li>
+            <li>Green Shield &amp; Auto Geo</li>
+          </ul>
+          <a class="btn btn--ghost plan__cta" href="https://t.me/sctweaksinfo" target="_blank" rel="noopener">Get 1 iPhone ↗</a>
+        </article>
+
+        <article class="plan">
+          <header class="plan__head">
+            <h3 class="plan__name">2 iPhones</h3>
+            <p class="plan__tag">Duo · Save 26%</p>
+          </header>
+          <p class="plan__price">
+            <span class="plan__amount plan__lt">$295</span><span class="plan__amount plan__mo">$99</span>
+            <span class="plan__period plan__lt">once</span><span class="plan__period plan__mo">/ mo</span>
+          </p>
+          <p class="plan__was"><s class="plan__lt">$398</s><s class="plan__mo">$138</s><span class="plan__was-label">regular</span><span class="plan__alt plan__lt">· or $99 / mo</span><span class="plan__alt plan__mo">· or $295 lifetime</span></p>
+          <ul class="plan__list">
+            <li>Everything in Starter</li>
+            <li>2 physical iPhones</li>
+            <li>Shared proxy pool</li>
+          </ul>
+          <a class="btn btn--ghost plan__cta" href="https://t.me/sctweaksinfo" target="_blank" rel="noopener">Get 2 iPhones ↗</a>
+        </article>
+
+        <article class="plan plan--featured">
+          <p class="plan__ribbon">Best Value</p>
+          <header class="plan__head">
+            <h3 class="plan__name">3 iPhones</h3>
+            <p class="plan__tag">Featured · Save 42%</p>
+          </header>
+          <p class="plan__price">
+            <span class="plan__amount plan__lt">$349</span><span class="plan__amount plan__mo">$119</span>
+            <span class="plan__period plan__lt">once</span><span class="plan__period plan__mo">/ mo</span>
+          </p>
+          <p class="plan__was"><s class="plan__lt">$597</s><s class="plan__mo">$207</s><span class="plan__was-label">regular</span><span class="plan__alt plan__lt">· or $119 / mo</span><span class="plan__alt plan__mo">· or $349 lifetime</span></p>
+          <ul class="plan__list">
+            <li>Everything in Duo</li>
+            <li>3 physical iPhones</li>
+            <li>Priority support on Telegram</li>
+          </ul>
+          <a class="btn btn--primary plan__cta" href="https://t.me/sctweaksinfo" target="_blank" rel="noopener">Get 3 iPhones ↗</a>
+        </article>
+
+        <article class="plan plan--scale">
+          <header class="plan__head">
+            <h3 class="plan__name"><span id="scale-count">4</span> iPhones</h3>
+            <p class="plan__tag">Scale · 4–10 iPhones</p>
+          </header>
+          <p class="plan__price">
+            <span id="scale-price" class="plan__amount">$420</span>
+            <span id="scale-period" class="plan__period">once</span>
+          </p>
+          <p id="scale-per" class="plan__was plan__per">≈ $105 per iPhone</p>
+          <div class="range" data-n="4">
+            <label class="sr-only" for="scale-range">Number of iPhones</label>
+            <div class="range__track" aria-hidden="true"><div class="range__fill"></div></div>
+            <input type="range" id="scale-range" min="4" max="11" step="1" value="4" aria-valuetext="4 iPhones">
+            <div class="range__scale" aria-hidden="true"><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11+</span></div>
+          </div>
+          <a id="scale-cta" class="btn btn--ghost plan__cta" href="https://t.me/sctweaksinfo" target="_blank" rel="noopener">Get 4 iPhones ↗</a>
+        </article>
+      </div>
+
+      <div class="enterprise">
+        <div class="enterprise__copy">
+          <h3 class="enterprise__title">Scaling 11 or more iPhones?</h3>
+          <p class="enterprise__text">Custom Enterprise pricing for teams and agencies, with onboarding and priority support.</p>
+        </div>
+        <a class="btn btn--ghost" href="https://t.me/sctweaksinfo" target="_blank" rel="noopener">Message @sctweaksinfo ↗</a>
+      </div>
+
+      <ul class="trust" aria-label="Good to know">
+        <li class="trust__item">
+          <svg class="trust__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <span><b>Data-safe expiry lock</b><br>An expired plan locks containers. It never wipes them.</span>
+        </li>
+        <li class="trust__item">
+          <svg class="trust__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+          <span><b>14-day Lifetime upgrade</b><br>Start Monthly, move to Lifetime within 14 days.</span>
+        </li>
+        <li class="trust__item">
+          <svg class="trust__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 4L3 11l7 2.5L13 21l8-17z"/></svg>
+          <span><b>Instant access via @sctweaksinfo</b><br>Message us on Telegram and get set up right away.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Compatibility -->
+  <section id="compatibility" class="section section--tight" aria-labelledby="compat-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Compatibility</p>
+        <h2 id="compat-title" class="h2">Works on every palera1n and Dopamine iPhone.</h2>
+        <p class="section-head__lead">If palera1n or Dopamine jailbreaks it, Squiddy 4.0 runs on it. Any model, any iOS version: same containers, same workflow.</p>
+      </div>
+      <div class="compat">
+        <article class="card compat__card">
+          <p class="compat__chip">palera1n</p>
+          <h3 class="card__title">Every palera1n iPhone</h3>
+          <p class="compat__spec">Any model · any iOS version</p>
+          <p class="card__text">checkm8 devices from iPhone 8 to iPhone X: cheap, reliable, and jailbreakable on every boot.</p>
+        </article>
+        <article class="card compat__card">
+          <p class="compat__chip">Dopamine</p>
+          <h3 class="card__title">Every Dopamine iPhone</h3>
+          <p class="compat__spec">Any model · any iOS version</p>
+          <p class="card__text">Newer A12+ devices on Dopamine. Nothing extra to set up: install Squiddy and start creating containers.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FAQ -->
+  <section id="faq" class="section" aria-labelledby="faq-title">
+    <div class="container container--narrow">
+      <div class="section-head">
+        <p class="kicker">FAQ</p>
+        <h2 id="faq-title" class="h2">Common questions.</h2>
+      </div>
+      <div class="faq">
+        <details class="faq-item">
+          <summary class="faq-item__q">How do I get Squiddy 4.0?<span class="faq-item__icon" aria-hidden="true"></span></summary>
+          <div class="faq-item__a"><p>Message <a href="https://t.me/sctweaksinfo" target="_blank" rel="noopener">@sctweaksinfo</a> on Telegram. You get your license and the setup there, usually within minutes.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-item__q">Should I attach the proxy before logging in?<span class="faq-item__icon" aria-hidden="true"></span></summary>
+          <div class="faq-item__a"><p>Yes. Create the container, attach its Mobile or ISP proxy, let Auto Geo match the location, run Green Shield, then log in. The account only ever sees one consistent device and location.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-item__q">What happens when my plan expires?<span class="faq-item__icon" aria-hidden="true"></span></summary>
+          <div class="faq-item__a"><p>Containers lock, nothing is deleted. That is the data-safe expiry lock. Renew and every container unlocks exactly as you left it.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-item__q">How do I switch between accounts?<span class="faq-item__icon" aria-hidden="true"></span></summary>
+          <div class="faq-item__a"><p>Activate a container in Squiddy, go to the Home Screen and open the normal Instagram, Facebook, X, Reddit, TikTok or Private Browser icon. No separate launcher, no re-installs.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-item__q">What is Green Shield?<span class="faq-item__icon" aria-hidden="true"></span></summary>
+          <div class="faq-item__a"><p>A real-time isolation health check across four pillars (identity, network, location, privacy) with a 72h IP overlap guard. One tap verifies the container before you log in.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Bottom CTA -->
+  <section id="join" class="section section--tight" aria-labelledby="join-title">
+    <div class="container">
+      <div class="cta-card">
+        <h2 id="join-title" class="h2">Ready to keep every account isolated?</h2>
+        <p class="cta-card__text">Squiddy 4.0 is delivered on Telegram. Message the channel and you are set up the same day.</p>
+        <a class="btn btn--primary btn--lg" href="https://t.me/sctweaksinfo" target="_blank" rel="noopener">Join @sctweaksinfo on Telegram ↗</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <img src="/squiddy-icon.png" width="22" height="22" alt="">
+      <span>SC tweaks<span class="brand__dot">.</span> Squiddy 4.0</span>
+    </div>
+    <a class="footer__link" href="https://t.me/sctweaksinfo" target="_blank" rel="noopener">@sctweaksinfo</a>
+    <p class="footer__legal">Independent software. Not affiliated with Meta, X Corp., Google, Apple, or the owners of the artwork.</p>
+  </div>
+</footer>
+
+<script src="/landing.js" defer></script>
+</body>
+</html>
