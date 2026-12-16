@@ -261,7 +261,7 @@ function openManage(record) {
     if (record.proPaidActive || (record.proStripeSubStatus && record.proStripeSubStatus !== 'canceled')) {
       proButtons.push(makeButton('Remove Pro (Keep Base)', 'btn-danger', () => revokeProKey(record)));
     }
-    makeGroup('Squiddy Pro ($15/$10/$8 · Cloud & Studio)', proButtons);
+    makeGroup('Squiddy Pro ($15/$10/$8/$6 · Cloud & Studio)', proButtons);
   }
 
   const deviceButtons = [
@@ -851,14 +851,14 @@ async function refreshProSettings() {
       $('pro-settings-status').textContent = `Global Free Pro Preview is ACTIVE for all valid licenses until ${dateLabel(s.freeTrialUntilISO)}.`;
       if (badge) { badge.textContent = 'FREE PREVIEW'; badge.className = 'badge active'; badge.hidden = false; }
     } else {
-      $('pro-settings-status').textContent = 'Paid Squiddy Pro ($15/mo · $10/mo 2–10 · $8/mo 11+) is strictly enforced on Cloud Transfer, PC Studio, AI / MCP, VA Team & Drive.';
+      $('pro-settings-status').textContent = 'Paid Squiddy Pro ($15/mo · $10 for 2–3 · $8 for 4–9 · $6 for 10+ Pro phones) is strictly enforced on Cloud Transfer, PC Studio, AI / MCP, VA Team & Drive.';
       if (badge) { badge.textContent = 'PAID'; badge.className = 'badge'; badge.hidden = false; }
     }
   } catch { /* ignore */ }
 }
 
 async function setProTrialDays(trialDays) {
-  const label = trialDays === 0 ? 'enforce Paid Squiddy Pro ($15/$10/$8) immediately' : `open Global Free Pro Preview for ${trialDays} days for all active clients`;
+  const label = trialDays === 0 ? 'enforce Paid Squiddy Pro ($15/$10/$8/$6) immediately' : `open Global Free Pro Preview for ${trialDays} days for all active clients`;
   if (!confirm(`Are you sure you want to ${label}?`)) return;
   await guarded($('refresh'), async () => {
     await api('pro-settings', { trialDays });

@@ -856,6 +856,20 @@ a.tg-chip:hover { background: rgba(41, 182, 246, 0.24); text-decoration: none; }
 .renew-tab.is-active { background: var(--surface-2); color: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); }
 .renew-tab.is-pro.is-active { background: linear-gradient(135deg, rgba(124, 58, 237, 0.35), rgba(79, 70, 229, 0.35)); border: 1px solid rgba(167, 139, 250, 0.45); color: #f3e8ff; }
 .pro-perks-list { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.pro-fleet-picker { margin-top: 2px; border-color: rgba(167, 139, 250, 0.35); background: rgba(124, 58, 237, 0.06); }
+.pro-fleet-list { display: flex; flex-direction: column; gap: 8px; }
+.pro-fleet-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: #141418; border: 1px solid var(--border); cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease; }
+.pro-fleet-row:hover { border-color: rgba(167, 139, 250, 0.45); }
+.pro-fleet-row.is-checked { border-color: rgba(167, 139, 250, 0.7); background: rgba(124, 58, 237, 0.14); }
+.pro-fleet-row.is-disabled { opacity: 0.5; cursor: not-allowed; }
+.pro-fleet-check { width: 17px; height: 17px; accent-color: #8b5cf6; flex: 0 0 auto; cursor: inherit; }
+.pro-fleet-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
+.pro-fleet-key { font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 650; color: #f5f5f7; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pro-fleet-meta { font-size: 11.5px; color: var(--muted); }
+.pro-fleet-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.pro-add-key-row { display: flex; gap: 8px; align-items: stretch; }
+.pro-add-key-row input { flex: 1 1 auto; min-width: 0; }
+.pro-add-key-row button { flex: 0 0 auto; white-space: nowrap; padding: 8px 14px; font-size: 12.5px; }
 .downgrade-box { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
 .narrow-main { max-width: 640px; }
 .stack-form { display: flex; flex-direction: column; gap: 14px; margin-top: 18px; }

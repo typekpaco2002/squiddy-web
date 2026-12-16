@@ -472,11 +472,11 @@
             <span class="control__label">Edition</span>
             <div id="pro-toggle" class="toggle" role="group" aria-label="Edition">
               <button class="toggle__btn" type="button" data-pro="off" aria-pressed="true">Squiddy Standard</button>
-              <button class="toggle__btn" type="button" data-pro="on" aria-pressed="false">+ Squiddy Pro <span class="toggle__hint">$8–$15/mo</span></button>
+              <button class="toggle__btn" type="button" data-pro="on" aria-pressed="false">+ Squiddy Pro <span class="toggle__hint">$6–$15/mo</span></button>
             </div>
           </div>
         </div>
-        <p class="toggle__note">Optional add-on for Monthly &amp; Lifetime: $15/mo (1 iPhone), $10/mo each (2–10 iPhones), $8/mo each (11+ iPhones). Cancel anytime without touching your base license.</p>
+        <p class="toggle__note">Optional add-on for Monthly &amp; Lifetime: $15/mo (1 Pro phone), $10/mo each (2–3), $8/mo each (4–9), $6/mo each (10+). Mix &amp; match — e.g. buy 5 Squiddy licenses and put Pro only on 3 phones. Cancel anytime without touching your base license.</p>
 
         <div class="plans">
           <article class="plan" data-n="1">
@@ -546,7 +546,15 @@
               <span id="scale-price" class="plan__amount">$420</span>
               <span id="scale-period" class="plan__period">once</span>
             </p>
-            <p class="plan__pro"><span class="plan__pro-badge">Pro</span><span id="scale-pro" class="plan__pro-text">+ $40/mo Squiddy Pro ($10/phone)</span></p>
+            <p class="plan__pro"><span class="plan__pro-badge">Pro</span><span id="scale-pro" class="plan__pro-text">+ $32/mo Squiddy Pro ($8/phone)</span></p>
+            <div id="scale-pro-picker" class="pro-mix" aria-label="Choose how many phones get Squiddy Pro">
+              <span class="pro-mix__label">Mix &amp; match Pro:</span>
+              <div class="pro-mix__ctrl">
+                <button id="scale-pro-dec" type="button" class="pro-mix__btn" aria-label="Fewer Pro phones">−</button>
+                <span id="scale-pro-count" class="pro-mix__val">4 of 4</span>
+                <button id="scale-pro-inc" type="button" class="pro-mix__btn" aria-label="More Pro phones">+</button>
+              </div>
+            </div>
             <p id="scale-per" class="plan__was plan__per">≈ $105 per iPhone · or $140 / mo</p>
             <div class="range" data-n="4">
               <label class="sr-only" for="scale-range">Number of iPhones</label>
@@ -583,7 +591,7 @@
         <div class="enterprise">
           <div class="enterprise__copy">
             <h3 class="enterprise__title">Scaling 11 or more iPhones?</h3>
-            <p class="enterprise__text">Custom Enterprise base pricing plus Squiddy Pro at just <b>$8/mo per iPhone</b>, with dedicated onboarding and priority support.</p>
+            <p class="enterprise__text">Custom Enterprise base pricing plus Squiddy Pro at just <b>$6/mo per iPhone</b>, with dedicated onboarding and priority support.</p>
           </div>
           <a class="btn btn--ghost" href="https://t.me/sctweaksinfo" target="_blank" rel="noopener">Message @sctweaksinfo ↗</a>
         </div>
@@ -638,8 +646,8 @@
             <header class="cmp__head">
               <p class="cmp__eyebrow">Optional add-on · Monthly &amp; Lifetime</p>
               <h3 class="cmp__name">Squiddy Pro</h3>
-              <p class="cmp__price"><span class="cmp__amount">$15 · $10 · $8</span>/mo per iPhone</p>
-              <p class="cmp__fine">$15 (1 phone) · $10 each (2–10) · $8 each (11+). Cancel anytime; base license stays untouched.</p>
+              <p class="cmp__price"><span class="cmp__amount">$15 · $10 · $8 · $6</span>/mo per iPhone</p>
+              <p class="cmp__fine">$15 (1 Pro phone) · $10 each (2–3) · $8 each (4–9) · $6 each (10+). Mix &amp; match Pro on only the phones you need. Cancel anytime; base license stays untouched.</p>
             </header>
             <ul class="cmp__list">
               <li class="cmp__item"><span class="cmp__check cmp__check--pro" aria-hidden="true"></span><span class="cmp__text"><b>Zero-Knowledge Cloud Container Transfer</b><span>AES-256. Move full live sessions, keychain, proxy and the exact fingerprint between iPhones. Downloads stay open even on Standard.</span></span></li>
@@ -647,6 +655,7 @@
               <li class="cmp__item"><span class="cmp__check cmp__check--pro" aria-hidden="true"></span><span class="cmp__text"><b>AI Agent MCP Server</b><span>Connect Claude, ChatGPT, Cursor, Grok &amp; n8n directly to your iPhones with 16 native tools for screenshots, touch, container switching &amp; posting workflows.</span></span></li>
               <li class="cmp__item"><span class="cmp__check cmp__check--pro" aria-hidden="true"></span><span class="cmp__text"><b>VA Team &amp; Timed Share Links</b><span>Hand a phone to a VA for an hour or a month with granular permissions. 1-click revoke or kick.</span></span></li>
               <li class="cmp__item"><span class="cmp__check cmp__check--pro" aria-hidden="true"></span><span class="cmp__text"><b>Cloud Content Drive</b><span>PC folders land in iPhone Photos albums, EXIF stripped on the way.</span></span></li>
+              <li class="cmp__item"><span class="cmp__check cmp__check--pro" aria-hidden="true"></span><span class="cmp__text"><b>AI Video Studio (Included Free in Pro)</b><span>Upcoming auto-captions, silence trimming &amp; reel metadata studio — included in Squiddy Pro with no extra agency tier.</span></span></li>
             </ul>
             <div class="cmp__actions">
               <a class="btn btn--primary cmp__cta" href="https://t.me/sctweaksbot" target="_blank" rel="noopener">Add Pro in @sctweaksbot ↗</a>
@@ -678,8 +687,8 @@
             <div class="faq-item__a"><p>Anyone with <b>2 or more Lifetime licenses</b> (a 2+ Lifetime bundle or 2 separate Lifetime keys) gets free lifetime access automatically. Run <i>/vip</i> in <a href="https://t.me/sctweaksbot?start=vip" target="_blank" rel="noopener">@sctweaksbot</a> to claim your invite.</p></div>
           </details>
           <details class="faq-item">
-            <summary class="faq-item__q">How does Squiddy Pro volume pricing &amp; cancelling work?<span class="faq-item__icon" aria-hidden="true"></span></summary>
-            <div class="faq-item__a"><p>Pro is $15/mo for 1 iPhone, $10/mo each for 2–10 iPhones, and $8/mo each for 11+ iPhones — on top of any Monthly or Lifetime key. Turn it on or off anytime at <a href="/renew?tab=pro">/renew</a> or with <i>/upgrade</i> in the bot. Cancelling Pro never touches your base license or containers.</p></div>
+            <summary class="faq-item__q">How does Squiddy Pro volume pricing &amp; mix-and-match work?<span class="faq-item__icon" aria-hidden="true"></span></summary>
+            <div class="faq-item__a"><p>Pro is $15/mo for 1 Pro iPhone, $10/mo each for 2–3, $8/mo each for 4–9, and $6/mo each for 10+ Pro iPhones — on top of any Monthly or Lifetime key. You can mix &amp; match anytime: e.g. buy 5 Squiddy licenses and put Pro only on 3 phones ($30/mo total). Pick specific phones or cancel anytime at <a href="/renew?tab=pro">/renew</a> or with <i>/upgrade</i> in the bot. Cancelling Pro never touches your base license or containers.</p></div>
           </details>
           <details class="faq-item">
             <summary class="faq-item__q">Can I move containers to another iPhone?<span class="faq-item__icon" aria-hidden="true"></span></summary>

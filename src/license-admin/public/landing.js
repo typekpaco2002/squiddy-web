@@ -4,7 +4,7 @@
 
   var SCALE_TIERS = { 4: { lt: 420, mo: 140 }, 5: { lt: 480, mo: 160 }, 6: { lt: 545, mo: 182 }, 7: { lt: 610, mo: 204 }, 8: { lt: 670, mo: 225 }, 9: { lt: 730, mo: 247 }, 10: { lt: 790, mo: 269 } };
   var PLANS = { 1: { lt: 199, mo: 69, regular: null }, 2: { lt: 295, mo: 99, regular: { lt: 398, mo: 138 } }, 3: { lt: 349, mo: 119, regular: { lt: 597, mo: 207 } } };
-  var proUnitFor = function (n) { return n >= 11 ? 8 : (n >= 2 ? 10 : 15); };
+  var proUnitFor = function (n) { return n >= 10 ? 6 : (n >= 4 ? 8 : (n >= 2 ? 10 : 15)); };
   var ENTERPRISE_FROM = 11;
   var TAB_IDS = ['overview', 'pricing', 'jailbreak', 'app', 'contacts'];
   var HASH_ALIASES = { plans: 'pricing', desktop: 'app', download: 'app', results: 'overview' };
@@ -209,21 +209,29 @@
     var period = $('#scale-period');
     var per = $('#scale-per');
     var proLine = $('#scale-pro');
+    var proMix = $('#scale-pro-picker');
+    var proDec = $('#scale-pro-dec');
+    var proInc = $('#scale-pro-inc');
+    var proCountEl = $('#scale-pro-count');
     var cta = $('#scale-cta');
     var rangeWrap = range ? range.closest('.range') : null;
     var fixed = $$('.plan[data-n]', section).filter(function (p) { return PLANS[p.getAttribute('data-n')]; });
 
     var billing = section.getAttribute('data-billing') === 'monthly' ? 'monthly' : 'lifetime';
     var pro = section.getAttribute('data-pro') === 'on';
+    var lastScaleN = range ? (parseInt(range.value, 10) || 4) : 4;
+    var scaleProCount = lastScaleN;
     var monthly = function () { return billing === 'monthly'; };
     var money = function (n) { return '$' + n; };
 
-    var proText = function (n, base) {
-      var unit = proUnitFor(n);
-      var add = unit * n;
-      var rate = n >= 2 ? ' (' + money(unit) + '/phone)' : '';
-      if (monthly()) return '+ ' + money(add) + '/mo Pro' + rate + ' · ' + money(base + add) + '/mo total';
-      return '+ ' + money(add) + '/mo Squiddy Pro' + rate;
+    var proText = function (n, base, proN) {
+      var p = typeof proN === 'number' ? proN : n;
+      var unit = proUnitFor(p);
+      var add = unit * p;
+      var rate = p >= 2 ? ' (' + money(unit) + '/phone)' : '';
+      var scope = p < n ? ' on ' + p + ' of ' + n : '';
+      if (monthly()) return '+ ' + money(add) + '/mo Pro' + scope + rate + ' · ' + money(base + add) + '/mo total';
+      return '+ ' + money(add) + '/mo Squiddy Pro' + scope + rate;
     };
 
     var renderFixed = function () {
@@ -246,7 +254,7 @@
       });
     };
 
-    var renderScale = function () {
+    var renderScale = function (fromSlider) {
       if (!range) return;
       var n = parseInt(range.value, 10);
       if (rangeWrap) rangeWrap.setAttribute('data-n', String(n));
@@ -255,10 +263,18 @@
         if (price) price.textContent = 'Custom';
         if (period) period.textContent = 'Enterprise';
         if (per) per.textContent = 'Tailored pricing, onboarding and support';
-        if (proLine) proLine.textContent = 'Squiddy Pro just $8/mo per iPhone';
+        if (proLine) proLine.textContent = 'Squiddy Pro just $6/mo per iPhone';
+        if (proMix) proMix.hidden = true;
         if (cta) { cta.textContent = 'Talk to @sctweaksinfo ↗'; cta.href = 'https://t.me/sctweaksinfo'; }
         range.setAttribute('aria-valuetext', '11 or more iPhones, custom Enterprise pricing');
         return;
+      }
+      if (fromSlider) {
+        if (scaleProCount === lastScaleN || scaleProCount > n) scaleProCount = n;
+        scaleProCount = Math.max(1, Math.min(n, scaleProCount));
+        lastScaleN = n;
+      } else {
+        scaleProCount = Math.max(1, Math.min(n, scaleProCount));
       }
       var tier = SCALE_TIERS[n];
       var amount = monthly() ? tier.mo : tier.lt;
@@ -266,9 +282,14 @@
       if (price) price.textContent = money(amount);
       if (period) period.textContent = monthly() ? '/ month' : 'once';
       if (per) per.textContent = '≈ ' + money(Math.round(amount / n)) + ' per iPhone' + (monthly() ? ' / month · or ' + money(tier.lt) + ' lifetime' : ' · or ' + money(tier.mo) + ' / mo');
-      if (proLine) proLine.textContent = proText(n, amount);
-      if (cta) { cta.textContent = 'Get ' + n + ' iPhones' + (pro ? ' + Pro' : '') + ' ↗'; cta.href = 'https://t.me/sctweaksbot'; }
-      range.setAttribute('aria-valuetext', n + ' iPhones, ' + money(amount) + (monthly() ? ' per month' : ' once') + (pro ? ', plus ' + money(proUnitFor(n) * n) + ' per month for Pro' : ''));
+      if (proLine) proLine.textContent = proText(n, amount, scaleProCount);
+      if (proMix) proMix.hidden = false;
+      if (proCountEl) proCountEl.textContent = scaleProCount + ' of ' + n;
+      if (proDec) proDec.disabled = scaleProCount <= 1;
+      if (proInc) proInc.disabled = scaleProCount >= n;
+      var proSuffix = pro ? (scaleProCount < n ? ' + ' + scaleProCount + ' Pro' : ' + Pro') : '';
+      if (cta) { cta.textContent = 'Get ' + n + ' iPhones' + proSuffix + ' ↗'; cta.href = 'https://t.me/sctweaksbot'; }
+      range.setAttribute('aria-valuetext', n + ' iPhones, ' + money(amount) + (monthly() ? ' per month' : ' once') + (pro ? ', plus ' + money(proUnitFor(scaleProCount) * scaleProCount) + ' per month for Pro on ' + scaleProCount + ' phones' : ''));
     };
 
     var render = function () {
@@ -277,7 +298,7 @@
       billingBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-billing') === billing ? 'true' : 'false'); });
       proBtns.forEach(function (b) { b.setAttribute('aria-pressed', (b.getAttribute('data-pro') === 'on') === pro ? 'true' : 'false'); });
       renderFixed();
-      renderScale();
+      renderScale(false);
     };
 
     billingBtns.forEach(function (b) {
@@ -286,9 +307,20 @@
     proBtns.forEach(function (b) {
       b.addEventListener('click', function () { pro = b.getAttribute('data-pro') === 'on'; render(); });
     });
+    if (proDec) {
+      proDec.addEventListener('click', function () {
+        if (scaleProCount > 1) { scaleProCount -= 1; renderScale(false); }
+      });
+    }
+    if (proInc) {
+      proInc.addEventListener('click', function () {
+        var maxN = range ? Math.min(10, parseInt(range.value, 10) || 4) : 10;
+        if (scaleProCount < maxN) { scaleProCount += 1; renderScale(false); }
+      });
+    }
     if (range) {
-      range.addEventListener('input', renderScale);
-      range.addEventListener('change', renderScale);
+      range.addEventListener('input', function () { renderScale(true); });
+      range.addEventListener('change', function () { renderScale(true); });
     }
     render();
   })();

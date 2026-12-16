@@ -41,23 +41,24 @@
   <section class="panel">
     <span class="eyebrow">SELF-SERVE BILLING</span>
     <h1 id="renew-heading">Renew or Upgrade to Squiddy Pro</h1>
-    <p id="renew-intro" class="muted">Paste your existing Squiddy license key to renew a Monthly plan, upgrade any Monthly or Lifetime key to <strong>Squiddy Pro ($15/mo · $10/mo for 2–10 · $8/mo for 11+)</strong>, or downgrade back to Standard anytime.</p>
+    <p id="renew-intro" class="muted">Paste your existing Squiddy license key to renew a Monthly plan, pick which phones get <strong>Squiddy Pro ($15/mo · $10 for 2–3 · $8 for 4–9 · $6 for 10+)</strong>, or downgrade back to Standard anytime.</p>
 
     <div class="renew-tabs" role="tablist" aria-label="Billing action">
       <button id="tab-base" type="button" class="renew-tab is-active" role="tab" aria-selected="true">Renew Base License</button>
-      <button id="tab-pro" type="button" class="renew-tab is-pro" role="tab" aria-selected="false">Squiddy Pro ($15 · $10 · $8/mo)</button>
+      <button id="tab-pro" type="button" class="renew-tab is-pro" role="tab" aria-selected="false">Squiddy Pro ($15 · $10 · $8 · $6/mo)</button>
     </div>
 
     <div id="pro-perks" class="plan-status-card" hidden>
       <div class="plan-status-row">
         <span class="plan-status-title">Squiddy Pro Add-on</span>
-        <span id="pro-tier-chip" class="pro-chip">$15/mo (1) · $10/mo (2–10) · $8/mo (11+)</span>
+        <span id="pro-tier-chip" class="pro-chip">$15 (1) · $10 (2–3) · $8 (4–9) · $6 (10+)</span>
       </div>
       <ul class="pro-perks-list">
         <li><strong>Zero-Knowledge Cloud Container Transfer</strong> (move containers between iPhones)</li>
         <li><strong>30–45 FPS PC Remote Studio</strong> &amp; <strong>Multi-Phone Wall</strong></li>
         <li><strong>AI Agent MCP Server</strong> (connect Claude, ChatGPT, Cursor, n8n &amp; Grok to your iPhones)</li>
         <li><strong>VA Team Management</strong>, <strong>Timed Share Links</strong> &amp; <strong>Cloud Content Drive</strong></li>
+        <li><strong>Mix &amp; Match Per-Phone Pro</strong> — put Pro only on the phones you want (e.g. 3 of 5), plus upcoming <strong>AI Video Studio</strong> included free</li>
         <li>Works with both <strong>Monthly &amp; Lifetime</strong> keys · downgrade anytime without touching your base license</li>
       </ul>
     </div>
@@ -77,6 +78,23 @@
         <div class="plan-status-row">
           <span class="plan-status-title">Squiddy Pro</span>
           <span id="ks-pro" class="plan-status-val">—</span>
+        </div>
+      </div>
+
+      <div id="pro-fleet-picker" class="plan-status-card pro-fleet-picker" hidden>
+        <div class="plan-status-row">
+          <span class="plan-status-title">Pick Phones for Squiddy Pro</span>
+          <span id="pro-fleet-summary" class="pro-chip">1 phone selected · $15/mo</span>
+        </div>
+        <p class="muted form-hint">Mix &amp; match — check only the phones you want on Pro. Rate scales automatically ($15 for 1 · $10 each for 2–3 · $8 each for 4–9 · $6 each for 10+ Pro phones).</p>
+        <div id="pro-fleet-list" class="pro-fleet-list" role="group" aria-label="Phones eligible for Squiddy Pro"></div>
+        <div class="pro-fleet-actions">
+          <button id="pro-select-all-btn" type="button" class="quiet key-inline-btn">Select all eligible</button>
+          <button id="pro-select-none-btn" type="button" class="quiet key-inline-btn">Clear</button>
+        </div>
+        <div class="pro-add-key-row">
+          <input id="pro-extra-key" type="text" autocomplete="off" spellcheck="false" maxlength="128" placeholder="Add another license key (SBX-…)">
+          <button id="pro-extra-key-btn" type="button" class="quiet">+ Add key</button>
         </div>
       </div>
 

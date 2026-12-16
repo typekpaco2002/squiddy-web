@@ -98,13 +98,16 @@
 
     // Update dynamic volume pricing on Pro Upgrade page
     const price = Number(auth.proPricePerPhone || 15);
-    const tiers = auth.proTiers || { single: 15, fleet: 10, enterprise: 8 };
+    const tiers = auth.proTiers || { single: 15, starter: 10, fleet: 8, enterprise: 6 };
     const priceEl = $('pro-price-big');
     priceEl.replaceChildren(
       document.createTextNode(`$${price}`),
       Object.assign(document.createElement('span'), { textContent: '/mo per iPhone' })
     );
-    $('pro-price-tiers').textContent = `Volume pricing: $${tiers.single}/mo (1 phone) · $${tiers.fleet}/mo (2–10) · $${tiers.enterprise}/mo (11+)`;
+    const starterRate = tiers.starter ?? 10;
+    const fleetRate = tiers.fleet ?? 8;
+    const entRate = tiers.enterprise ?? 6;
+    $('pro-price-tiers').textContent = `Volume pricing: $${tiers.single}/mo (1 Pro phone) · $${starterRate} (2–3) · $${fleetRate} (4–9) · $${entRate} (10+)`;
     $('pro-checkout-owner').hidden = isVa;
     $('pro-checkout-va').hidden = !isVa;
 
