@@ -1770,58 +1770,58 @@ i { font-style: normal; }
   gap: 14px;
   margin-bottom: 20px;
   padding: 18px 20px;
-  border-radius: 20px;
-  border: 1px solid rgba(96, 165, 250, 0.32);
-  background: linear-gradient(135deg, rgba(96, 165, 250, 0.09), rgba(139, 92, 246, 0.08));
+  border-radius: var(--r-card);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
-.app-callout__copy { font-size: 14.5px; line-height: 1.5; color: var(--text-2); }
+.app-callout__copy { font-size: 14.5px; line-height: 1.5; color: var(--text-2); min-width: 0; }
 .app-callout__copy b { color: var(--text); }
 .app-callout .btn { width: 100%; flex: 0 0 auto; }
 .app-dl {
   padding: 24px 20px;
-  border-radius: 24px;
-  border: 1px solid rgba(167, 139, 250, 0.5);
-  background:
-    radial-gradient(85% 65% at 50% 0%, rgba(139, 92, 246, 0.2), transparent 70%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 36px 90px -54px rgba(139, 92, 246, 0.72);
+  border-radius: 16px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 32px -20px rgba(0, 0, 0, 0.8);
 }
-.app-dl__head { display: grid; gap: 10px; }
-.app-dl__badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.app-dl__head { display: grid; gap: 12px; }
+.app-dl__badges { display: flex; flex-wrap: wrap; gap: 6px; }
 .app-dl__badge {
   display: inline-flex;
   align-items: center;
-  padding: 4px 10px;
+  height: 22px;
+  padding: 0 9px;
   border-radius: var(--r-pill);
   border: 1px solid var(--line);
-  background: var(--surface-2);
-  font-family: var(--mono);
-  font-size: 11px;
+  background: var(--violet-tint);
+  font-size: 11.5px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--text-2);
+  color: var(--violet-soft);
 }
 .app-dl__badge--beta {
-  color: #fff;
-  border-color: transparent;
-  background: var(--grad-brand);
+  color: var(--amber);
+  border-color: rgba(251, 191, 36, 0.3);
+  background: var(--amber-tint);
 }
 .app-dl__badge--green {
   color: var(--green);
-  border-color: rgba(74, 222, 128, 0.35);
-  background: rgba(74, 222, 128, 0.1);
+  border-color: rgba(74, 222, 128, 0.3);
+  background: var(--green-tint);
 }
 .app-dl__title { font-size: clamp(1.3rem, 1rem + 1.1vw, 1.7rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
-.app-dl__text { font-size: 15px; line-height: 1.55; color: var(--text-2); max-width: 64ch; }
+.app-dl__text { font-size: 15px; line-height: 1.55; color: var(--text-2); max-width: 64ch; text-wrap: pretty; }
 .app-dl__actions { display: grid; gap: 10px; margin-top: 20px; }
-.app-dl__actions .btn { width: 100%; padding: 0 16px; font-size: 14.5px; line-height: 1.25; white-space: normal; text-align: center; }
+.app-dl__actions .btn { width: 100%; min-width: 0; padding: 10px 16px; font-size: 14.5px; line-height: 1.25; white-space: normal; text-align: center; }
 .app-dl__sub { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+.app-dl__sub .btn { max-width: 100%; white-space: normal; }
 .app-dl__meta { font-family: var(--mono); font-size: 12px; color: var(--text-3); }
 .app-dl__pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
   margin-top: 20px;
   padding-top: 18px;
   border-top: 1px solid var(--line);
@@ -1830,11 +1830,13 @@ i { font-style: normal; }
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 6px 11px;
+  padding: 5px 9px;
   border-radius: var(--r-pill);
   border: 1px solid var(--line);
-  background: rgba(5, 6, 11, 0.55);
-  font-size: 13px;
+  background: var(--surface-2);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
   color: var(--text-2);
 }
 .app-dl__pills li::before {
@@ -1846,6 +1848,7 @@ i { font-style: normal; }
   flex: 0 0 auto;
 }
 .app-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 20px; }
+.app-grid .card__title { margin-bottom: 8px; }
 .app-steps { margin-top: 28px; }
 .app-steps__head { margin-bottom: 16px; }
 .app-steps__title { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }

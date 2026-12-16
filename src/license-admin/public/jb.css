@@ -1,210 +1,318 @@
+/* ============================================================================
+   Squiddy UI base · shared by dashboard.css, style.css, jb.css and the desktop styles.css
+   Source of truth: marketing.css (sctweaks.com landing). Paste this block verbatim at the top of each
+   stylesheet, then style the surface's own classes on top of it with the specs below.
+   ---------------------------------------------------------------------------------------------
+   Component specs (apply to the surface's existing class names, they are not classes here):
+   · Controls: height 36px in dense tool UIs (dashboard, admin, desktop), 44px+ on phone pages (/jb, /renew,
+     /transfer at <640px); radius 10px; font 13.5px/600; primary = var(--grad-brand) white text + soft
+     violet shadow; secondary = var(--surface-2) + 1px var(--line), hover var(--surface-3) + var(--line-strong);
+     danger = rgba(248,113,113,.12) bg, #fca5a5 text, 1px rgba(248,113,113,.3); only transform/opacity animate.
+   · Inputs/selects/textarea: height 36px (44px on phone pages), bg var(--bg-2), 1px var(--line), radius 10px,
+     focus border var(--violet) + 0 0 0 3px rgba(139,92,246,.22); mono font for keys, tokens, UDIDs, IPs.
+   · Pills/badges: radius 999px, 11.5px/600 uppercase tracking .04em, 22px tall; tints: violet (default),
+     green (online/active/paid), amber (pending/grace/beta), red (error/revoked/offline), slate (neutral).
+   · Cards/panels: bg var(--surface), 1px var(--line), radius 14px (16px for hero cards), padding 16–20px,
+     no decorative gradients, at most one accent per block. Section titles 13px/700 uppercase tracking .06em
+     in var(--text-3) with a 12px gap under them.
+   · Tables: header 11.5px/700 uppercase var(--text-3), rows 44px, row hairline var(--line), hover var(--surface),
+     selected row rgba(139,92,246,.08); numbers tabular-nums; mono for ids.
+   · Tabs/segmented: container var(--surface-2) + 1px var(--line) radius 10px, 3px padding; active segment
+     bg rgba(255,255,255,.08) + text var(--text), inactive var(--text-2); underline tabs: 2px var(--violet).
+   · Sidebars/drawers/modals: bg var(--bg-2), 1px var(--line); modal backdrop rgba(5,6,11,.72); modal radius 16px,
+     max-width 520px, padding 20–24px; drawer 420px wide from the right.
+   · Toasts: bg #0f1324, 1px var(--line-strong), radius 12px, 13px text, green/red left accent bar 3px.
+   · Typography: body 13.5px/1.5 in dense UIs, 15–16px on phone pages; h1 20–24px/700 tracking -0.02em;
+     h2 16–18px/700; muted copy var(--text-2); hints var(--text-3) 12.5px. No emoji; icons are inline SVG
+     stroke 1.5 at 16–20px, currentColor.
+   ============================================================================ */
 :root {
-  --bg: #07070c;
-  --card: #121422;
-  --border: rgba(255, 255, 255, 0.09);
-  --text: #f3f5fc;
-  --muted: #9aa2be;
-  --purple: #7c5cff;
-  --green: #22c55e;
-  --blue: #38bdf8;
+  --bg: #05060b;
+  --bg-2: #0a0d18;
+  --bg-3: #0f1324;
+  --surface: rgba(255, 255, 255, 0.025);
+  --surface-2: rgba(255, 255, 255, 0.05);
+  --surface-3: rgba(255, 255, 255, 0.08);
+  --text: #f5f7ff;
+  --text-2: #a5b0d4;
+  --text-3: #8a95bd;
+  --violet: #8b5cf6;
+  --violet-soft: #a78bfa;
+  --indigo: #6366f1;
+  --blue: #3b82f6;
+  --sky: #60a5fa;
+  --green: #4ade80;
+  --amber: #fbbf24;
+  --red: #f87171;
+  --violet-tint: rgba(139, 92, 246, 0.14);
+  --green-tint: rgba(74, 222, 128, 0.12);
+  --amber-tint: rgba(251, 191, 36, 0.12);
+  --red-tint: rgba(248, 113, 113, 0.12);
+  --line: rgba(148, 163, 255, 0.14);
+  --line-strong: rgba(167, 139, 250, 0.38);
+  --grad-brand: linear-gradient(135deg, #8b5cf6 0%, #5b6cff 52%, #3b82f6 100%);
+  --grad-text: linear-gradient(110deg, #ddd6fe 0%, #93c5fd 48%, #60a5fa 100%);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 12px 32px -20px rgba(0, 0, 0, 0.8);
+  --shadow-primary: 0 10px 30px -12px rgba(99, 102, 241, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  --focus: 0 0 0 3px rgba(139, 92, 246, 0.26);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --r-ctl: 10px;
+  --r-card: 14px;
+  --r-pill: 999px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: dark;
 }
 
-* { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
+html { -webkit-text-size-adjust: 100%; scrollbar-color: rgba(139, 92, 246, 0.45) var(--bg); scrollbar-width: thin; }
 body {
   margin: 0;
-  background: radial-gradient(circle at top, rgba(124, 92, 255, 0.16), transparent 45%), var(--bg);
+  background: var(--bg);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+* { scrollbar-color: rgba(139, 92, 246, 0.45) transparent; scrollbar-width: thin; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(139, 92, 246, 0.38); border-radius: 999px; border: 3px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover { background: rgba(167, 139, 250, 0.62); }
+::-webkit-scrollbar-corner { background: var(--bg); }
+
+::selection { background: rgba(139, 92, 246, 0.4); color: #fff; }
+:focus { outline: none; }
+:focus-visible { outline: none; box-shadow: var(--focus); }
+a { color: var(--sky); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, p, dl, dd, ul, ol, figure { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.55; }
+img, svg, video { display: block; max-width: 100%; }
+code, kbd, samp { font-family: var(--mono); font-size: 0.92em; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+/* ======================================= end of Squiddy UI base ======================================= */
+
+/* ============================ /jb · phone-first helper ============================ */
+body {
+  min-height: 100vh;
+  font-size: 15.5px;
+  line-height: 1.5;
+  background: radial-gradient(60% 32% at 50% 0%, rgba(139, 92, 246, 0.14), transparent 70%), var(--bg);
 }
 
 .jb-shell {
   max-width: 560px;
   margin: 0 auto;
-  padding: 18px 16px 56px;
+  padding: calc(14px + env(safe-area-inset-top)) 16px calc(48px + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
+/* header */
 .jb-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  min-height: 44px;
 }
-
 .jb-brand {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  text-decoration: none;
+  min-height: 44px;
   color: var(--text);
   font-size: 14.5px;
+  letter-spacing: -0.01em;
 }
-
-.jb-brand img {
-  border-radius: 8px;
-}
-
+.jb-brand:hover { text-decoration: none; }
+.jb-brand img { width: 32px; height: 32px; border-radius: 9px; }
+.jb-brand strong { font-weight: 700; }
 .jb-pill-link {
-  text-decoration: none;
-  color: #c4b5fd;
-  font-size: 13px;
-  font-weight: 700;
-  padding: 7px 12px;
-  border-radius: 99px;
-  background: rgba(124, 92, 255, 0.16);
-  border: 1px solid rgba(124, 92, 255, 0.35);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease);
 }
+.jb-pill-link:hover { text-decoration: none; background: var(--surface-3); border-color: var(--line-strong); }
 
+/* cards */
 .jb-hero, .jb-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 20px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-card);
 }
+.jb-hero { border-radius: 16px; padding: 20px 16px; }
 
+/* pills */
 .jb-badge, .jb-tag {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: var(--r-pill);
   font-size: 11.5px;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 99px;
-  background: rgba(124, 92, 255, 0.18);
-  color: #c4b5fd;
-  border: 1px solid rgba(124, 92, 255, 0.35);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--violet-soft);
+  background: var(--violet-tint);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
+.jb-tag-green { color: var(--green); background: var(--green-tint); border-color: rgba(74, 222, 128, 0.3); }
+.jb-tag-blue { color: var(--sky); background: rgba(96, 165, 250, 0.12); border-color: rgba(96, 165, 250, 0.3); }
+.jb-tag-purple { color: var(--violet-soft); background: var(--violet-tint); border-color: rgba(139, 92, 246, 0.3); }
 
-.jb-tag-green { background: rgba(34, 197, 94, 0.16); color: #86efac; border-color: rgba(34, 197, 94, 0.35); }
-.jb-tag-blue { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35); }
-.jb-tag-purple { background: rgba(124, 92, 255, 0.18); color: #c4b5fd; border-color: rgba(124, 92, 255, 0.35); }
-
+/* type */
 h1 {
   margin: 12px 0 8px;
-  font-size: 25px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.15;
   letter-spacing: -0.02em;
 }
-
 h2 {
-  margin: 10px 0 8px;
-  font-size: 18px;
+  margin: 10px 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
-
 .jb-lead, .jb-muted {
   margin: 0 0 14px;
-  color: var(--muted);
-  font-size: 14px;
+  color: var(--text-2);
+  font-size: 15px;
   line-height: 1.5;
 }
+.jb-muted strong { color: var(--text); font-weight: 600; }
 
+/* edition switcher (segmented) */
 .jb-switcher {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: 3px;
+  padding: 3px;
   margin-bottom: 14px;
+  border-radius: var(--r-ctl);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
 }
-
 .jb-switch {
+  min-height: 52px;
   text-align: left;
-  background: #0c0e18;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 11px 12px;
-  color: var(--text);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: var(--text-2);
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 2px;
-  cursor: pointer;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
 }
+.jb-switch strong { font-size: 14px; font-weight: 600; color: var(--text); }
+.jb-switch span { font-size: 12px; color: var(--text-3); }
+.jb-switch.active { background: rgba(255, 255, 255, 0.08); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong); }
 
-.jb-switch strong { font-size: 14px; }
-.jb-switch span { font-size: 11.5px; color: var(--muted); }
-.jb-switch.active {
-  border-color: var(--purple);
-  background: rgba(124, 92, 255, 0.18);
-}
-
-.jb-action-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.jb-action-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-
+/* buttons */
+.jb-action-stack { display: flex; flex-direction: column; gap: 8px; }
+.jb-action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .jb-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  text-decoration: none;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 14px;
   border: 1px solid transparent;
-  border-radius: 12px;
-  padding: 13px 14px;
+  border-radius: var(--r-ctl);
   font-size: 14.5px;
-  font-weight: 700;
-  color: #fff;
-  cursor: pointer;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text);
   text-align: center;
+  transition: transform 0.18s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease);
 }
+.jb-btn:hover { text-decoration: none; transform: translateY(-1px); }
+.jb-btn:active { transform: translateY(0) scale(0.985); }
+.jb-btn svg { flex: 0 0 auto; }
+.jb-btn-primary { color: #fff; background: var(--grad-brand); box-shadow: var(--shadow-primary); }
+.jb-btn-green { color: var(--green); background: var(--green-tint); border-color: rgba(74, 222, 128, 0.3); }
+.jb-btn-green:hover { background: rgba(74, 222, 128, 0.18); }
+.jb-btn-ghost { background: var(--surface-2); border-color: var(--line); }
+.jb-btn-ghost:hover { background: var(--surface-3); border-color: var(--line-strong); }
 
-.jb-btn-primary {
-  background: linear-gradient(135deg, #7c5cff, #6246ea);
-  box-shadow: 0 10px 26px rgba(124, 92, 255, 0.35);
-}
-
-.jb-btn-green {
-  background: linear-gradient(135deg, #22c55e, #16a34a);
-}
-
-.jb-btn-ghost {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: var(--border);
-}
-
+/* repo url */
 .jb-repo-box {
   margin-top: 12px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: #090a11;
-  border: 1px solid var(--border);
+  padding: 11px 12px;
+  border-radius: var(--r-ctl);
+  background: var(--bg-2);
+  border: 1px solid var(--line);
   text-align: center;
 }
-
 .jb-repo-box code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--mono);
   font-size: 13px;
-  color: #c4b5fd;
+  color: var(--violet-soft);
   word-break: break-all;
 }
-
 .jb-notice {
   margin: 8px 0 0;
   text-align: center;
   font-size: 13px;
   font-weight: 600;
-  color: #86efac;
+  color: var(--green);
 }
 
+/* steps */
 .jb-steps {
   margin: 14px 0 0;
   padding-left: 20px;
-  color: var(--muted);
-  font-size: 13.8px;
-  line-height: 1.6;
+  color: var(--text-2);
+  font-size: 15px;
+  line-height: 1.55;
 }
-
 .jb-steps li { margin-bottom: 8px; }
-.jb-steps strong { color: var(--text); }
+.jb-steps li:last-child { margin-bottom: 0; }
+.jb-steps strong { color: var(--text); font-weight: 600; }
+.jb-steps code { color: var(--sky); }
 
 .jb-hint {
-  margin: 10px 0 0;
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
   font-size: 12.5px;
-  color: var(--muted);
+  color: var(--text-3);
   line-height: 1.5;
+}
+.jb-hint strong { color: var(--text-2); font-weight: 600; }
+
+@media (min-width: 640px) {
+  .jb-shell { padding-top: 24px; gap: 16px; }
+  .jb-hero, .jb-card { padding: 22px 20px; }
+  h1 { font-size: 26px; }
 }
