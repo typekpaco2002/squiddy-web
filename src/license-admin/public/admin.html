@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex,nofollow">
+<title>Squiddy · License &amp; Subscription Admin</title>
+<link rel="icon" href="/squiddy-icon.png">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+<script type="module" src="/admin-release-settings.js"></script>
+<script type="module" src="/admin-operations.js"></script>
+<script type="module" src="/admin-affiliates.js"></script>
+<script type="module" src="/admin-portal-preview.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/admin">
+      <img class="brand-icon" src="/squiddy-icon.png" width="34" height="34" alt="">
+      <span>Squiddy <small>Admin · Subscriptions &amp; Licenses</small></span>
+    </a>
+    <div class="topbar-actions">
+      <a class="ops-pill" href="#ops-drawer" title="Jump to service health">
+        <span class="ops-label">System</span>
+        <span id="ops-badge" class="badge">CHECKING</span>
+      </a>
+      <button id="refresh" type="button" class="quiet" hidden>↻ Refresh</button>
+      <button id="logout" type="button" class="quiet" hidden>Sign out</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="loading" class="login-card">
+    <p class="muted">Connecting securely…</p>
+  </section>
+
+  <section id="login-panel" class="login-card" hidden>
+    <span class="eyebrow">PRIVATE ACCESS</span>
+    <h1>Squiddy Admin</h1>
+    <p class="muted">Enter your admin password to manage subscriptions and lifetime licenses.</p>
+    <form id="login-form">
+      <label>Password<input id="password" type="password" autocomplete="current-password" maxlength="1024" required autofocus></label>
+      <label id="totp-label" hidden>Authenticator code (2FA)<input id="totp" type="text" inputmode="numeric" pattern="[0-9]{6}" autocomplete="one-time-code" maxlength="6" placeholder="000000"></label>
+      <button type="submit">Sign in <span aria-hidden="true">↗</span></button>
+    </form>
+  </section>
+
+  <section id="dashboard" hidden>
+    <div class="kpi-grid" aria-label="License overview">
+      <button type="button" class="kpi-card kpi-subs" data-jump="active-subs">
+        <span class="kpi-label">Active Subscriptions</span>
+        <strong id="stat-subs">—</strong>
+        <small id="stat-expiring">Expiring ≤ 3d: —</small>
+      </button>
+      <button type="button" class="kpi-card kpi-lifetime" data-jump="active-lifetime">
+        <span class="kpi-label">Active Lifetime</span>
+        <strong id="stat-lifetime">—</strong>
+        <small>Permanent keys</small>
+      </button>
+      <button type="button" class="kpi-card kpi-expired" data-jump="expired">
+        <span class="kpi-label">Grace / Expired</span>
+        <strong id="stat-expired">—</strong>
+        <small id="stat-grace">24h Grace: —</small>
+      </button>
+      <button type="button" class="kpi-card kpi-paused" data-jump="suspended">
+        <span class="kpi-label">Paused / Unused</span>
+        <strong id="stat-paused">—</strong>
+        <small id="stat-unactivated">Unactivated: —</small>
+      </button>
+      <button type="button" class="kpi-card kpi-revoked" data-jump="revoked">
+        <span class="kpi-label">Revoked</span>
+        <strong id="stat-revoked">—</strong>
+        <small id="total-caption">Total keys: <span id="total">—</span></small>
+      </button>
+    </div>
+
+    <section class="panel create-panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Create license keys</h2>
+          <p class="muted">Duration starts on first device activation · full keys stay encrypted &amp; visible anytime below</p>
+        </div>
+      </div>
+      <form id="generate-form" class="generate-form">
+        <label>Qty<input id="count" type="number" min="1" max="100" value="1" required></label>
+        <label>Plan
+          <select id="duration">
+            <option value="30" selected>Monthly (30 days)</option>
+            <option value="7">Weekly trial (7 days)</option>
+            <option value="90">Quarterly (90 days)</option>
+            <option value="365">Yearly (365 days)</option>
+            <option value="custom">Custom days</option>
+            <option value="lifetime">Lifetime (never expires)</option>
+          </select>
+        </label>
+        <label id="custom-days-label" hidden>Days<input id="custom-days" type="number" min="1" max="3650" value="30"></label>
+        <label>Squiddy Pro
+          <select id="pro-days">
+            <option value="0" selected>Standard (No Pro)</option>
+            <option value="30">+30d Squiddy Pro</option>
+            <option value="90">+90d Squiddy Pro</option>
+            <option value="365">+365d Squiddy Pro</option>
+          </select>
+        </label>
+        <label>Agency / Client<input id="group" maxlength="64" list="agency-groups-list" placeholder="Optional (e.g. BCM-Farm)"></label>
+        <datalist id="agency-groups-list"></datalist>
+        <label class="note-field">Customer / Telegram note<input id="note" maxlength="240" placeholder="@handle, phone #1, or pack note"></label>
+        <button type="submit">Create keys <span aria-hidden="true">＋</span></button>
+      </form>
+    </section>
+
+    <section id="radar-panel" class="panel radar-panel">
+      <div class="radar-row">
+        <div class="radar-metrics">
+          <div class="radar-metric">
+            <span class="radar-label">Churn Radar (7d)</span>
+            <strong id="radar-due7d">—</strong>
+            <small id="radar-due-sub">Grace + expiring ≤ 7d</small>
+          </div>
+          <div class="radar-metric">
+            <span class="radar-label">Est. Monthly MRR</span>
+            <strong id="radar-mrr">—</strong>
+            <small><button id="mrr-price-btn" type="button" class="link-btn">Price/phone: $—</button></small>
+          </div>
+          <div class="radar-metric">
+            <span class="radar-label">Renewals Due (7d)</span>
+            <strong id="radar-due-rev">—</strong>
+            <small id="radar-agencies">Agencies: —</small>
+          </div>
+        </div>
+        <div class="radar-actions">
+          <button id="radar-view-7d" type="button" class="quiet">View ≤ 7d due</button>
+          <a href="/transfer" class="quiet radar-link" target="_blank" rel="noopener noreferrer">Cloud Transfers ↗</a>
+        </div>
+      </div>
+      <div id="agency-bar" class="agency-bar" hidden>
+        <div id="agency-pills" class="agency-pills"></div>
+        <div id="agency-bulk-bar" class="agency-bulk-bar" hidden>
+          <span id="agency-selected-label" class="muted"></span>
+          <button id="agency-bulk-renew" type="button" class="renew-btn">Renew all +30d</button>
+          <button id="agency-clear" type="button" class="quiet">Clear filter</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="portal-preview-panel" class="panel create-panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Client Portal Preview · Buyer vs VA</h2>
+          <p class="muted">Open the exact dashboard your clients or VAs see — switch roles live in 1 click without logging out</p>
+        </div>
+      </div>
+      <div class="generate-form">
+        <label class="note-field">Preview source
+          <select id="portal-preview-source">
+            <option value="live" selected>Live Connected iPhones (Auto — your connected phone)</option>
+            <option value="demo">Demo Fleet (Sample 2 iPhones, Containers, Proxies &amp; VAs)</option>
+          </select>
+        </label>
+        <button id="preview-buyer-btn" type="button">View as Buyer (Owner) ↗</button>
+        <button id="preview-va-restricted-btn" type="button" class="quiet">View as VA (Restricted) ↗</button>
+        <button id="preview-va-full-btn" type="button" class="quiet">View as VA (Full) ↗</button>
+      </div>
+      <p id="portal-preview-status" class="muted" role="status"></p>
+    </section>
+
+    <section id="new-keys" class="panel new-keys" hidden>
+      <div class="panel-heading">
+        <div>
+          <span class="eyebrow">READY TO SEND</span>
+          <h2>Your new license keys</h2>
+        </div>
+        <button id="close-keys" type="button" class="quiet">Close</button>
+      </div>
+      <p class="muted">Copy or send these keys now — they also remain saved &amp; copyable anytime in the table below.</p>
+      <textarea id="keys-output" readonly spellcheck="false" aria-label="New license keys"></textarea>
+      <div class="row row-wrap">
+        <button id="copy-keys" type="button">Copy key(s)</button>
+        <button id="copy-message" type="button" class="quiet">Copy Telegram message</button>
+        <button id="download-keys" type="button" class="quiet">Download .txt</button>
+      </div>
+    </section>
+
+    <section class="panel table-panel">
+      <div class="tabs-bar" id="filter-bar" role="tablist" aria-label="License categories">
+        <button type="button" class="tab active" role="tab" data-view="active-subs">Active Subscriptions <span class="tab-count" data-count="activeSubscriptions">0</span></button>
+        <button type="button" class="tab tab-grace" role="tab" data-view="grace">Grace 24h <span class="tab-count" data-count="grace">0</span></button>
+        <button type="button" class="tab tab-warn" role="tab" data-view="expiring">Expiring ≤ 3d <span class="tab-count" data-count="expiringSoon">0</span></button>
+        <button type="button" class="tab" role="tab" data-view="active-lifetime">Lifetime <span class="tab-count" data-count="activeLifetime">0</span></button>
+        <button type="button" class="tab tab-pro" role="tab" data-view="pro">Squiddy Pro <span class="tab-count" data-count="activePro">0</span></button>
+        <button type="button" class="tab tab-expired" role="tab" data-view="expired">Expired <span class="tab-count" data-count="expired">0</span></button>
+        <button type="button" class="tab tab-paused" role="tab" data-view="suspended">Paused <span class="tab-count" data-count="suspended">0</span></button>
+        <button type="button" class="tab" role="tab" data-view="unactivated">Unactivated <span class="tab-count" data-count="unactivated">0</span></button>
+        <button type="button" class="tab tab-revoked" role="tab" data-view="revoked">Revoked <span class="tab-count" data-count="revoked">0</span></button>
+        <button type="button" class="tab" role="tab" data-view="all">All <span class="tab-count" data-count="total">0</span></button>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-title">
+          <h2 id="view-title">Active Subscriptions</h2>
+          <span id="page-info" class="muted"></span>
+        </div>
+        <input id="search-input" type="search" maxlength="120" placeholder="Search @customer, note, license key, or device ID…" aria-label="Search licenses">
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Customer &amp; key</th>
+              <th>Status</th>
+              <th>Plan &amp; remaining</th>
+              <th>Dates</th>
+              <th class="col-actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="license-rows"></tbody>
+        </table>
+      </div>
+      <p id="empty" class="empty" hidden>No licenses in this section.</p>
+      <div class="pagination">
+        <button id="previous" type="button" class="quiet" disabled>← Previous</button>
+        <button id="next" type="button" class="quiet" disabled>Next →</button>
+      </div>
+    </section>
+
+    <div class="secondary-grid">
+      <details id="affiliates-drawer" class="panel drawer-panel">
+        <summary>
+          <span>Affiliates &amp; USDC payouts <strong id="aff-pending-badge" class="badge" hidden></strong></span>
+          <span class="muted">30% pool split, referral codes &amp; payout approvals</span>
+        </summary>
+        <div class="drawer-body">
+          <p id="aff-summary" class="muted" role="status">Loading affiliate stats…</p>
+          <form id="aff-settings-form" class="generate-form">
+            <label>Status
+              <select id="aff-enabled">
+                <option value="true">Enabled</option>
+                <option value="false">Paused</option>
+              </select>
+            </label>
+            <label>Default Pool %
+              <select id="aff-budget">
+                <option value="5">5%</option>
+                <option value="10">10%</option>
+                <option value="15">15%</option>
+                <option value="20">20%</option>
+                <option value="25">25%</option>
+                <option value="30" selected>30%</option>
+                <option value="35">35%</option>
+                <option value="40">40%</option>
+                <option value="45">45%</option>
+                <option value="50">50%</option>
+              </select>
+            </label>
+            <label>Min Payout ($ USDC)
+              <input id="aff-min-payout" type="number" min="5" max="1000" step="1" value="20" required>
+            </label>
+            <label>Renewal Commissions
+              <select id="aff-renewals">
+                <option value="true">On (recurring)</option>
+                <option value="false">First sale only</option>
+              </select>
+            </label>
+            <button id="aff-settings-save" type="submit">Save Settings</button>
+            <button id="aff-refresh" type="button" class="quiet">↻ Refresh</button>
+          </form>
+          <p id="aff-status" class="muted" role="status"></p>
+
+          <h3>Pending Payout Requests (USDC · ETH)</h3>
+          <div id="aff-payouts-list"></div>
+
+          <h3>Registered Affiliates</h3>
+          <div id="aff-users-list"></div>
+        </div>
+      </details>
+
+      <details class="panel drawer-panel">
+        <summary>
+          <span>Sale Notifications (Telegram) <strong id="alerts-badge" class="badge" hidden></strong></span>
+          <span class="muted">Live Stripe &amp; Crypto sale, renewal, Pro &amp; payout alerts</span>
+        </summary>
+        <div class="drawer-body">
+          <p id="alerts-status" class="muted" role="status">Loading connected Telegram alert accounts…</p>
+          <div id="alerts-list" class="stack-list"></div>
+          <div id="alerts-pair-box" class="panel new-keys" hidden>
+            <p class="muted" id="alerts-pair-hint">Open this 1-click link from your Telegram account and tap Start (expires in 15 min):</p>
+            <div class="row row-wrap drawer-actions">
+              <a id="alerts-pair-link" class="quiet radar-link" href="https://t.me/sctweaksbot" target="_blank" rel="noopener noreferrer">Open @sctweaksbot to Connect ↗</a>
+              <button id="alerts-pair-copy" type="button" class="quiet">Copy Link</button>
+              <button id="alerts-pair-refresh" type="button" class="quiet">Check Connected</button>
+            </div>
+          </div>
+          <div class="row row-wrap drawer-actions">
+            <button id="alerts-connect-btn" type="button">Connect Telegram (1-Click Link)</button>
+            <button id="alerts-test-btn" type="button" class="quiet">Send Test Sale Alert</button>
+          </div>
+          <form id="alerts-add-form" class="generate-form">
+            <label>Manual Chat ID (optional)<input id="alerts-chat-id" maxlength="24" placeholder="e.g. 123456789 or -100..."></label>
+            <label>Label<input id="alerts-label" maxlength="40" placeholder="Owner / Team"></label>
+            <button id="alerts-add-btn" type="submit" class="quiet">Add Chat ID</button>
+          </form>
+        </div>
+      </details>
+
+      <details class="panel drawer-panel">
+        <summary>
+          <span>VIP Private Agency Chat (2+ Lifetime) <strong id="vip-badge" class="badge" hidden></strong></span>
+          <span class="muted">Auto-deliver private Telegram invite to customers with 2+ Lifetime keys</span>
+        </summary>
+        <div class="drawer-body">
+          <p id="vip-settings-status" class="muted" role="status">Loading VIP private chat invite…</p>
+          <form id="vip-settings-form" class="generate-form">
+            <label class="note-field">Private Telegram Invite Link<input id="vip-invite-url" maxlength="180" placeholder="https://t.me/+YourPrivateInviteLink"></label>
+            <button id="vip-settings-save" type="submit">Save VIP Link</button>
+          </form>
+        </div>
+      </details>
+
+      <details class="panel drawer-panel">
+        <summary>
+          <span>Squiddy Pro · Global Preview <strong id="pro-trial-badge" class="badge" hidden></strong></span>
+          <span class="muted">Enforce $15/$10/$8 Pro add-on or open temporary free preview</span>
+        </summary>
+        <div class="drawer-body">
+          <p id="pro-settings-status" class="muted" role="status">Loading Squiddy Pro policy…</p>
+          <div class="row row-wrap drawer-actions">
+            <button id="pro-trial-off" type="button" class="quiet">Enforce Paid Pro ($15/$10/$8)</button>
+            <button id="pro-trial-7" type="button" class="quiet">7d Free Preview</button>
+            <button id="pro-trial-14" type="button" class="quiet">14d Free Preview</button>
+            <button id="pro-trial-30" type="button" class="quiet">30d Free Preview</button>
+          </div>
+        </div>
+      </details>
+
+      <details class="panel drawer-panel">
+        <summary>
+          <span>Update recommendation</span>
+          <span class="muted">Optional advisory banner in Squiddy</span>
+        </summary>
+        <div class="drawer-body">
+          <form id="release-settings-form" class="generate-form">
+            <label>Recommended minimum<input id="release-minimum" maxlength="20" placeholder="Off (empty)"></label>
+            <label class="note-field">Message<input id="release-message" maxlength="400" placeholder="Please update for the latest improvements."></label>
+            <button id="release-settings-save" type="submit">Save recommendation</button>
+          </form>
+          <p id="release-settings-status" class="muted" role="status"></p>
+        </div>
+      </details>
+
+      <details id="ops-drawer" class="panel drawer-panel">
+        <summary>
+          <span>Service operations &amp; backup health</span>
+          <span class="muted">Repo signing, Redis &amp; daily backup</span>
+        </summary>
+        <div class="drawer-body">
+          <p id="ops-details" class="muted" role="status">Checking signed repository expiry, renewal, backup and database availability…</p>
+          <div class="row drawer-actions">
+            <button id="ops-refresh" type="button" class="quiet">Check health now</button>
+            <button id="ops-sync-bot" type="button" class="quiet">Sync @sctweaksbot menu</button>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <dialog id="manage-dialog" class="diagnostic-dialog manage-dialog">
+    <div class="dialog-head">
+      <div>
+        <span class="eyebrow" id="manage-status-label">LICENSE</span>
+        <h2 id="manage-title">Manage license</h2>
+        <p id="manage-subtitle" class="muted"></p>
+      </div>
+      <button id="manage-close" type="button" class="quiet">Close</button>
+    </div>
+    <dl id="manage-meta" class="manage-meta"></dl>
+    <div id="manage-actions" class="manage-groups"></div>
+  </dialog>
+
+  <dialog id="history-dialog" class="diagnostic-dialog">
+    <h2 id="history-title">Subscription history</h2>
+    <p id="history-subtitle" class="muted"></p>
+    <pre id="history-body"></pre>
+    <button id="history-close" type="button">Close</button>
+  </dialog>
+
+  <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+</main>
+
+<footer>
+  <span>Squiddy · Private subscription &amp; license management</span>
+  <a href="https://t.me/sctweaksinfo" target="_blank" rel="noopener noreferrer">@sctweaksinfo on Telegram ↗</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex,nofollow">
+<title>Squiddy · Encrypted Cloud Transfer</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SC Tweaks">
+<meta property="og:title" content="Squiddy · Encrypted Cloud Transfer">
+<meta property="og:image" content="https://sctweaks.com/og-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sctweaks.com/og-preview.png">
+<link rel="icon" href="/squiddy-icon.png">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/transfer.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <img class="brand-icon" src="/squiddy-icon.png" width="34" height="34" alt="">
+      <span>Squiddy <small>Zero-Knowledge Cloud Transfer</small></span>
+    </a>
+    <div class="topbar-actions">
+      <a class="quiet radar-link" href="/dashboard">Studio</a>
+      <a class="quiet radar-link" href="/renew">Renew License</a>
+      <a class="quiet radar-link" href="https://t.me/sctweaksinfo" target="_blank" rel="noopener noreferrer">@sctweaksinfo ↗</a>
+    </div>
+  </div>
+</header>
+
+<main class="narrow-main">
+  <section class="panel">
+    <span class="eyebrow">ZERO-KNOWLEDGE CONTAINER CLOUD · SQUIDDY PRO</span>
+    <h1>Move Accounts Between Squiddy Phones</h1>
+    <p class="muted">Create &amp; warm up Instagram, Threads, Facebook, X, TikTok, or Reddit inside a container on Phone A, export it to Squiddy Cloud (AES-256 encrypted on-device before upload), and import the full session, Keychain, proxy &amp; exact virtual iPhone identity on Phone B using the Transfer Code.</p>
+    <p class="muted form-hint">Uploading containers to Squiddy Cloud requires <strong>Squiddy Pro ($15/mo for 1 · $10/mo for 2–10 · $8/mo for 11+)</strong>. Importing a valid Transfer Code works on any Squiddy phone. <a href="/renew?tab=pro">Upgrade a key to Pro ↗</a></p>
+
+    <form id="lookup-form" class="stack-form">
+      <label>Check a Transfer Code
+        <input id="code-input" type="text" autocomplete="off" spellcheck="false" maxlength="16" placeholder="SQ-XXXX-XXXX" required>
+      </label>
+      <button type="submit">Inspect Transfer Code</button>
+    </form>
+    <div id="lookup-result" class="form-status muted" role="status"></div>
+  </section>
+
+  <section class="panel">
+    <span class="eyebrow">YOUR CLOUD VAULT</span>
+    <h2>Manage Active Cloud Transfers</h2>
+    <p class="muted">Paste your Squiddy license key to list or burn your active encrypted container uploads (auto-deleted after download or 48 hours).</p>
+    <form id="vault-form" class="stack-form">
+      <label>License Key
+        <input id="vault-key" type="text" autocomplete="off" spellcheck="false" maxlength="128" placeholder="SBX-XXXX-XXXX-..." required>
+      </label>
+      <button type="submit">Load My Cloud Transfers</button>
+    </form>
+    <div id="vault-status" class="form-status muted" role="status"></div>
+    <div id="vault-list" class="transfer-list"></div>
+  </section>
+</main>
+</body>
+</html>

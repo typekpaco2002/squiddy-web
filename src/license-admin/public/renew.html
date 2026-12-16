@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex,nofollow">
+<title>Squiddy · Renew &amp; Upgrade to Squiddy Pro</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SC Tweaks">
+<meta property="og:title" content="Squiddy · Renew &amp; Upgrade to Squiddy Pro">
+<meta property="og:image" content="https://sctweaks.com/og-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sctweaks.com/og-preview.png">
+<link rel="icon" href="/squiddy-icon.png">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/renew.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <img class="brand-icon" src="/squiddy-icon.png" width="34" height="34" alt="">
+      <span>Squiddy <small>Billing &amp; Squiddy Pro</small></span>
+    </a>
+    <div class="topbar-actions">
+      <a class="quiet radar-link" href="/dashboard">Studio</a>
+      <a class="quiet radar-link" href="https://t.me/sctweaksbot" target="_blank" rel="noopener noreferrer">@sctweaksbot ↗</a>
+      <a class="quiet radar-link" href="https://t.me/sctweaksinfo" target="_blank" rel="noopener noreferrer">@sctweaksinfo ↗</a>
+    </div>
+  </div>
+</header>
+
+<main class="narrow-main">
+  <section id="paid-banner" class="panel new-keys" hidden>
+    <span class="eyebrow">PAYMENT RECEIVED</span>
+    <h2 id="paid-title">Checking confirmation…</h2>
+    <p id="paid-detail" class="muted">As soon as confirmation completes, your license updates automatically. Pull down to refresh in Squiddy.</p>
+  </section>
+
+  <section class="panel">
+    <span class="eyebrow">SELF-SERVE BILLING</span>
+    <h1 id="renew-heading">Renew or Upgrade to Squiddy Pro</h1>
+    <p id="renew-intro" class="muted">Paste your existing Squiddy license key to renew a Monthly plan, upgrade any Monthly or Lifetime key to <strong>Squiddy Pro ($15/mo · $10/mo for 2–10 · $8/mo for 11+)</strong>, or downgrade back to Standard anytime.</p>
+
+    <div class="renew-tabs" role="tablist" aria-label="Billing action">
+      <button id="tab-base" type="button" class="renew-tab is-active" role="tab" aria-selected="true">Renew Base License</button>
+      <button id="tab-pro" type="button" class="renew-tab is-pro" role="tab" aria-selected="false">Squiddy Pro ($15 · $10 · $8/mo)</button>
+    </div>
+
+    <div id="pro-perks" class="plan-status-card" hidden>
+      <div class="plan-status-row">
+        <span class="plan-status-title">Squiddy Pro Add-on</span>
+        <span id="pro-tier-chip" class="pro-chip">$15/mo (1) · $10/mo (2–10) · $8/mo (11+)</span>
+      </div>
+      <ul class="pro-perks-list">
+        <li><strong>Zero-Knowledge Cloud Container Transfer</strong> (move containers between iPhones)</li>
+        <li><strong>30–45 FPS PC Remote Studio</strong> &amp; <strong>Multi-Phone Wall</strong></li>
+        <li><strong>AI Agent MCP Server</strong> (connect Claude, ChatGPT, Cursor, n8n &amp; Grok to your iPhones)</li>
+        <li><strong>VA Team Management</strong>, <strong>Timed Share Links</strong> &amp; <strong>Cloud Content Drive</strong></li>
+        <li>Works with both <strong>Monthly &amp; Lifetime</strong> keys · downgrade anytime without touching your base license</li>
+      </ul>
+    </div>
+
+    <form id="renew-form" class="stack-form">
+      <label>License Key
+        <input id="renew-key" type="text" autocomplete="off" spellcheck="false" maxlength="128" placeholder="SBX-XXXX-XXXX-..." required>
+      </label>
+
+      <button id="inspect-btn" type="button" class="quiet">Check Key Status (Base &amp; Pro)</button>
+
+      <div id="key-status-card" class="plan-status-card" hidden>
+        <div class="plan-status-row">
+          <span class="plan-status-title">Base License</span>
+          <span id="ks-base" class="plan-status-val">—</span>
+        </div>
+        <div class="plan-status-row">
+          <span class="plan-status-title">Squiddy Pro</span>
+          <span id="ks-pro" class="plan-status-val">—</span>
+        </div>
+      </div>
+
+      <label id="duration-label">Duration
+        <select id="renew-months">
+          <option value="1" selected>1 Month (+30 days)</option>
+          <option value="3">3 Months (+90 days · 8% off)</option>
+          <option value="6">6 Months (+180 days · 15% off)</option>
+        </select>
+      </label>
+
+      <div id="plan-summary" class="muted form-hint">Loading pricing…</div>
+
+      <button id="renew-card" type="button" hidden>Pay with Card / Apple Pay (Auto-Renew) ↗</button>
+      <button id="renew-submit" type="submit">Continue to Crypto Checkout ↗</button>
+      <button id="renew-portal" type="button" class="quiet" hidden>Manage Existing Card / Auto-Renew ↗</button>
+    </form>
+
+    <div id="downgrade-box" class="downgrade-box" hidden>
+      <p class="muted form-hint">Want to go back to Squiddy Standard? Downgrading turns off Squiddy Pro auto-renew while keeping your paid Pro days until expiry and leaving your base Monthly or Lifetime license 100% active.</p>
+      <button id="downgrade-pro-btn" type="button" class="quiet">Downgrade to Squiddy Standard (Keep Base License)</button>
+    </div>
+
+    <div id="renew-status" class="muted form-status" role="status"></div>
+  </section>
+</main>
+</body>
+</html>

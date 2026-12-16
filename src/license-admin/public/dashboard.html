@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Squiddy Studio — Live iPhone Fleet &amp; Remote Control</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SC Tweaks">
+  <meta property="og:title" content="Squiddy Studio — Live iPhone Remote Control">
+  <meta property="og:description" content="Control isolated iPhone containers, proxies &amp; live screen from PC.">
+  <meta property="og:image" content="https://sctweaks.com/og-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://sctweaks.com/og-preview.png">
+  <link rel="icon" type="image/png" href="/squiddy-icon.png">
+  <link rel="stylesheet" href="/dashboard.css">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- AUTH VIEW -->
+  <main id="auth-view" class="auth-shell">
+    <section class="auth-card">
+      <div class="auth-brand">
+        <img src="/squiddy-icon.png" alt="Squiddy" width="42" height="42" class="brand-icon">
+        <div>
+          <div class="brand-title">Squiddy Studio</div>
+          <div class="brand-sub">Live iPhone control, containers &amp; VA fleet</div>
+        </div>
+      </div>
+
+      <div class="seg-tabs" role="tablist" aria-label="Sign in mode">
+        <button id="tab-owner" type="button" class="seg-btn is-active" role="tab" aria-selected="true">Owner Key</button>
+        <button id="tab-va" type="button" class="seg-btn" role="tab" aria-selected="false">VA Access</button>
+      </div>
+
+      <form id="owner-login-form" class="auth-form" autocomplete="off">
+        <label class="field">
+          <span>License Key</span>
+          <input id="owner-key-input" type="password" placeholder="SBX-XXXXXXXX-XXXXXXXX-..." required spellcheck="false" autocomplete="off">
+        </label>
+        <p class="field-hint">Works on multiple PCs &amp; Macs with the same key (only the iOS app is bound to 1 iPhone). Link extra iPhones from inside the studio.</p>
+        <button id="owner-login-btn" type="submit" class="btn btn-primary btn-full">Enter Studio</button>
+      </form>
+
+      <form id="va-login-form" class="auth-form" hidden autocomplete="off">
+        <label class="field">
+          <span>Invited Email</span>
+          <input id="va-email-input" type="email" placeholder="va@agency.com" required autocomplete="email">
+        </label>
+        <label class="field">
+          <span id="va-cred-label">Password (or First-Time Invite Code)</span>
+          <input id="va-code-input" type="password" placeholder="Your password or VA-XXXX-XXXX" required spellcheck="false" autocomplete="current-password">
+        </label>
+        <div id="va-setup-pw-box" hidden>
+          <p class="field-hint">First-time sign-in detected — choose your personal password (min. 8 characters) to use from now on:</p>
+          <label class="field">
+            <span>Create Password</span>
+            <input id="va-new-pw-input" type="password" placeholder="Min. 8 characters" minlength="8" autocomplete="new-password">
+          </label>
+          <label class="field">
+            <span>Confirm Password</span>
+            <input id="va-confirm-pw-input" type="password" placeholder="Re-enter password" minlength="8" autocomplete="new-password">
+          </label>
+        </div>
+        <button id="va-login-btn" type="submit" class="btn btn-primary btn-full">Sign in as VA</button>
+      </form>
+
+      <p id="auth-error" class="alert-error" hidden></p>
+
+      <div class="auth-footer">
+        <a href="/">← sctweaks.com</a>
+        <a href="https://t.me/sctweaksinfo" target="_blank" rel="noopener noreferrer">Telegram Support</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- STUDIO APP VIEW -->
+  <div id="app-view" class="app-shell" hidden>
+    <div id="admin-preview-bar" class="preview-bar" hidden>
+      <div class="preview-bar-left">
+        <span class="preview-pill">ADMIN PREVIEW</span>
+        <span id="preview-mode-label" class="preview-sub">Live Fleet</span>
+      </div>
+      <div class="preview-bar-actions">
+        <button id="pv-btn-owner" type="button" class="pv-switch">Owner</button>
+        <button id="pv-btn-va-restricted" type="button" class="pv-switch">VA Restricted</button>
+        <button id="pv-btn-va-full" type="button" class="pv-switch">VA Full</button>
+        <button id="pv-btn-exit" type="button" class="pv-exit">← Admin</button>
+      </div>
+    </div>
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <a href="/" class="topbar-brand">
+          <img src="/squiddy-icon.png" alt="Squiddy" width="26" height="26" class="brand-icon-sm">
+          <span>Squiddy</span>
+        </a>
+        <span id="role-badge" class="pill pill-accent">Owner</span>
+        <span id="user-label" class="topbar-user"></span>
+      </div>
+
+      <nav class="topbar-nav" aria-label="Workspace views">
+        <button id="nav-studio-btn" type="button" class="top-nav-btn is-active">Studio</button>
+        <button id="nav-wall-btn" type="button" class="top-nav-btn">Multi-Wall</button>
+        <span id="media-nav-box"><button id="nav-media-btn" type="button" class="top-nav-btn">Drive</button></span>
+        <span id="owner-nav-extra" hidden>
+          <button id="nav-vas-btn" type="button" class="top-nav-btn">VA Team</button>
+          <button id="nav-mcp-btn" type="button" class="top-nav-btn">AI / MCP</button>
+        </span>
+      </nav>
+
+      <div class="topbar-right">
+        <a href="/#app" class="btn btn-ghost btn-xs" target="_blank" rel="noopener noreferrer">Desktop App ↗</a>
+        <a href="/transfer" class="btn btn-ghost btn-xs" target="_blank" rel="noopener noreferrer">Cloud Vault ↗</a>
+        <button id="refresh-btn" type="button" class="btn btn-ghost btn-xs">Sync</button>
+        <button id="logout-btn" type="button" class="btn btn-ghost btn-xs">Sign out</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- SLIM LEFT PHONE RAIL -->
+      <aside class="sidebar">
+        <div class="sidebar-head">
+          <h2>Devices</h2>
+          <button id="open-add-phone-btn" type="button" class="btn btn-xs btn-primary" hidden>+ Pair</button>
+        </div>
+
+        <div id="add-phone-panel" class="add-phone-box" hidden>
+          <form id="add-phone-form" class="stack-sm">
+            <input id="add-phone-input" type="text" placeholder="SQ-XXXX or SBX-..." required spellcheck="false">
+            <div class="row-gap">
+              <button type="submit" class="btn btn-xs btn-primary">Link</button>
+              <button id="cancel-add-phone-btn" type="button" class="btn btn-xs btn-ghost">Cancel</button>
+            </div>
+          </form>
+          <p class="tiny-muted">Squiddy → PC icon → Connect to PC for Pairing Code.</p>
+        </div>
+
+        <div id="phone-list" class="phone-list"></div>
+      </aside>
+
+      <!-- MAIN WORKSPACE -->
+      <main class="main-panel">
+        <div id="toast-bar" class="toast" hidden></div>
+
+        <!-- UNIFIED LIVE STUDIO (LIVE IPHONE LEFT + INSPECTOR RIGHT) -->
+        <section id="phone-workspace" class="studio-shell">
+          <!-- LEFT: ALWAYS-LIVE IPHONE STAGE -->
+          <div class="studio-stage">
+            <div class="stage-bar">
+              <div class="stage-status">
+                <span id="stream-dot" class="status-dot"></span>
+                <span id="stream-status-text" class="mono-num">Standby</span>
+              </div>
+              <div class="stage-controls">
+                <div id="quality-switch" class="quality-seg" role="group" aria-label="Stream mode">
+                  <button type="button" class="q-btn" data-quality="eco" title="360p Ultra-Light (slow Wi-Fi / 4G)">Lite</button>
+                  <button type="button" class="q-btn" data-quality="speed" title="45 FPS Ultra-Smooth Low-Latency">45fps</button>
+                  <button type="button" class="q-btn is-active" data-quality="balanced" title="35 FPS Auto Adaptive">Auto</button>
+                  <button type="button" class="q-btn" data-quality="crisp" title="720p Crisp HD">HD</button>
+                </div>
+                <button id="stream-toggle-btn" type="button" class="btn btn-xs btn-ghost">Pause</button>
+                <button id="btn-wake" type="button" class="btn btn-xs btn-ghost">Wake</button>
+                <a id="lan-turbo-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-xs btn-ghost" title="Direct local Wi-Fi window (same Wi-Fi only; browsers require a separate HTTP tab)" hidden>Wi-Fi ↗</a>
+              </div>
+            </div>
+
+            <div class="bezel-center">
+              <div class="phone-bezel" id="phone-bezel">
+                <div class="bezel-notch" aria-hidden="true"></div>
+                <div class="canvas-stage" id="canvas-stage">
+                  <canvas id="phone-canvas" width="360" height="780" tabindex="0" aria-label="Live iPhone screen"></canvas>
+                  <div id="canvas-overlay" class="canvas-overlay">
+                    <div class="overlay-msg" id="canvas-overlay-msg">Connecting to live screen…</div>
+                  </div>
+                  <div id="canvas-drop-overlay" class="canvas-drop-overlay" hidden>
+                    <div class="drop-overlay-pill">Drop photos or videos to send to iPhone Gallery</div>
+                  </div>
+                  <div id="tap-ripple" class="tap-ripple" hidden></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="kb-bar" id="kb-status-bar">
+              <button id="kb-focus-pill" type="button" class="kb-pill is-live" title="Tap any text field on the iPhone screen and type directly with your PC keyboard (Cmd/Ctrl+V pastes, Cmd/Ctrl+A selects all)">
+                <span class="kb-dot" aria-hidden="true"></span>
+                <span id="kb-status-label">PC Keyboard Live</span>
+              </button>
+              <div class="kb-layout-seg" id="kb-layout-switch" role="group" aria-label="iPhone keyboard layout">
+                <button type="button" class="kb-lbtn is-active" data-kb-layout="us" title="Standard English (US) QWERTY iPhone keyboard">US</button>
+                <button type="button" class="kb-lbtn" data-kb-layout="qwertz" title="Use when iPhone keyboard is Slovak / Czech / German QWERTZ (fixes Y/Z swap)">QWERTZ</button>
+              </div>
+            </div>
+
+            <div class="hw-dock">
+              <button type="button" class="dock-btn" data-hw="home">Home</button>
+              <button type="button" class="dock-btn" data-hw="app_switcher">Apps</button>
+              <button type="button" class="dock-btn" data-hw="lock">Lock</button>
+              <button id="btn-screenshot" type="button" class="dock-btn">Shot</button>
+              <button type="button" class="dock-btn" data-hw="volume_down">Vol−</button>
+              <button type="button" class="dock-btn" data-hw="volume_up">Vol+</button>
+            </div>
+          </div>
+
+          <!-- RIGHT: TABBED INSPECTOR (CONTAINERS / GALLERY / PROXIES / APPS & TOOLS) -->
+          <div class="studio-inspector">
+            <div class="inspector-header">
+              <div class="inspector-title-block">
+                <div class="phone-title-row">
+                  <span id="phone-dot" class="status-dot"></span>
+                  <h1 id="phone-name">Select an iPhone</h1>
+                  <span id="phone-version" class="pill pill-muted"></span>
+                </div>
+                <div id="phone-meta" class="phone-meta"></div>
+              </div>
+              <div class="phone-header-actions">
+                <span id="phone-pro-pill" class="pill pill-pro" hidden></span>
+                <span id="phone-plan-pill" class="pill pill-muted"></span>
+                <span id="phone-pair-pill" class="pill pill-accent" hidden></span>
+                <button id="open-share-btn" type="button" class="btn btn-secondary btn-xs" hidden>Share</button>
+                <button id="control-share-btn" type="button" class="btn btn-secondary btn-xs" hidden>Share Link</button>
+                <button id="unlink-phone-btn" type="button" class="btn btn-danger-ghost btn-xs" hidden>Unlink</button>
+              </div>
+            </div>
+
+            <div id="pro-upgrade-banner" class="notice-banner pro-banner" hidden>
+              <div class="pro-banner-copy">
+                <strong id="pro-banner-title">Squiddy Pro Required ($15 · $10 · $8/mo)</strong>
+                <span id="pro-banner-text">Upgrade this iPhone to unlock 30–45 FPS Live Screen, Remote Control, Share Links, VA Team, Content Drive &amp; Cloud Container Transfer. Your base iPhone isolation app stays active on Standard.</span>
+              </div>
+              <a id="pro-upgrade-cta" href="/renew?tab=pro" target="_blank" rel="noopener noreferrer" class="btn btn-xs btn-primary">Upgrade to Pro ↗</a>
+            </div>
+
+            <div id="offline-banner" class="notice-banner" hidden>
+              <strong>Phone offline.</strong> Open <b>Squiddy</b> → tap the <b>PC icon</b> → enable <b>Connect to PC</b>.
+            </div>
+
+            <nav class="inspector-tabs" aria-label="Inspector sections">
+              <button id="view-tab-containers" type="button" class="itab is-active">Containers</button>
+              <button id="view-tab-gallery" type="button" class="itab">Gallery</button>
+              <button id="view-tab-proxies" type="button" class="itab">Proxies</button>
+              <button id="view-tab-control" type="button" class="itab">Apps &amp; Tools</button>
+            </nav>
+
+            <div class="inspector-body">
+              <!-- INSPECTOR TAB 1: CONTAINERS -->
+              <section id="panel-containers" class="panel-section">
+                <div class="toolbar">
+                  <input id="container-search" type="search" class="search-input" placeholder="Search name, IP, model…">
+                  <div id="container-filters" class="filter-pills">
+                    <button type="button" class="filter-pill is-active" data-filter="all">All</button>
+                    <button type="button" class="filter-pill" data-filter="active">Active</button>
+                    <button type="button" class="filter-pill" data-filter="instagram">IG</button>
+                    <button type="button" class="filter-pill" data-filter="threads">TH</button>
+                    <button type="button" class="filter-pill" data-filter="facebook">FB</button>
+                    <button type="button" class="filter-pill" data-filter="twitter">X</button>
+                    <button type="button" class="filter-pill" data-filter="tiktok">TT</button>
+                    <button type="button" class="filter-pill" data-filter="reddit">RD</button>
+                    <button type="button" class="filter-pill" data-filter="noproxy">Direct</button>
+                  </div>
+                </div>
+                <div id="container-grid" class="container-grid"></div>
+              </section>
+
+              <!-- INSPECTOR TAB 2: LIVE GALLERY (RIGHT BESIDE PHONE) -->
+              <section id="panel-gallery" class="panel-section" hidden>
+                <div class="studio-gallery-wrap">
+                  <div class="studio-gallery-top">
+                    <div id="studio-gallery-folders" class="filter-pills"></div>
+                    <form id="studio-gallery-folder-form" class="row-gap studio-folder-form">
+                      <input id="studio-gallery-folder-input" type="text" placeholder="New folder…" maxlength="64" required>
+                      <button type="submit" class="btn btn-xs btn-secondary">+ Folder</button>
+                      <button id="studio-gallery-sync-btn" type="button" class="btn btn-xs btn-ghost">Sync</button>
+                    </form>
+                  </div>
+
+                  <div id="studio-gallery-dropzone" class="card media-dropzone studio-dropzone">
+                    <div class="studio-dz-row">
+                      <div>
+                        <div class="studio-dz-title" id="studio-gallery-folder-title">All Content</div>
+                        <div class="tiny-muted" id="studio-gallery-hint">Drop photos or videos here (or onto the iPhone screen) · EXIF auto-stripped</div>
+                      </div>
+                      <div class="row-gap">
+                        <label class="btn btn-xs btn-primary file-picker-btn">
+                          <span>+ Upload</span>
+                          <input id="studio-gallery-file-input" type="file" multiple accept="image/*,video/mp4,video/quicktime" hidden>
+                        </label>
+                        <button id="studio-gallery-push-all-btn" type="button" class="btn btn-xs btn-secondary">Send Folder → Phone</button>
+                        <button id="studio-gallery-push-sel-btn" type="button" class="btn btn-xs btn-primary" hidden>Send Selected (0)</button>
+                      </div>
+                    </div>
+                    <div class="studio-dz-opts">
+                      <label class="studio-inline-field">
+                        <span>Photos Album</span>
+                        <input id="studio-gallery-album-input" type="text" placeholder="Squiddy Imports" maxlength="64">
+                      </label>
+                      <label class="check-row">
+                        <input id="studio-gallery-strip-exif" type="checkbox" checked>
+                        <span>Strip EXIF &amp; GPS</span>
+                      </label>
+                      <span id="studio-gallery-progress" class="tiny-muted" hidden></span>
+                    </div>
+                  </div>
+
+                  <div id="studio-gallery-jobs" class="studio-jobs-strip" hidden></div>
+                  <div id="studio-gallery-grid" class="media-grid studio-media-grid"></div>
+                </div>
+              </section>
+
+              <!-- INSPECTOR TAB 3: PROXIES -->
+              <section id="panel-proxies" class="panel-section" hidden>
+                <div id="proxy-list" class="proxy-grid"></div>
+              </section>
+
+              <!-- INSPECTOR TAB 4: APPS & TOOLS -->
+              <section id="panel-control" class="panel-section" hidden>
+                <div class="tools-stack">
+                  <div class="tool-card">
+                    <div class="tool-card-head">
+                      <h3>Quick Launch Apps on iPhone</h3>
+                      <span class="tiny-muted">1-click open on active container</span>
+                    </div>
+                    <div class="app-launch-grid" id="studio-app-launch-grid">
+                      <button type="button" class="btn btn-xs btn-secondary" data-launch-kind="instagram">Instagram</button>
+                      <button type="button" class="btn btn-xs btn-secondary" data-launch-kind="threads">Threads</button>
+                      <button type="button" class="btn btn-xs btn-secondary" data-launch-kind="tiktok">TikTok</button>
+                      <button type="button" class="btn btn-xs btn-secondary" data-launch-kind="reddit">Reddit</button>
+                      <button type="button" class="btn btn-xs btn-secondary" data-launch-kind="facebook">Facebook</button>
+                      <button type="button" class="btn btn-xs btn-secondary" data-launch-kind="twitter">X / Twitter</button>
+                      <button type="button" class="btn btn-xs btn-secondary" data-launch-kind="browser">Browser</button>
+                      <button type="button" class="btn btn-xs btn-ghost" data-launch-bundle="com.apple.mobileslideshow">Photos</button>
+                      <button type="button" class="btn btn-xs btn-ghost" data-launch-bundle="com.apple.mobilesafari">Safari</button>
+                      <button type="button" class="btn btn-xs btn-ghost" data-launch-bundle="com.socialbox.app">Squiddy</button>
+                      <button type="button" class="btn btn-xs btn-ghost" data-launch-bundle="com.apple.Preferences">Settings</button>
+                    </div>
+                  </div>
+
+                  <div class="tool-card">
+                    <div class="tool-card-head">
+                      <h3>Keyboard &amp; Clipboard</h3>
+                      <span class="tiny-muted">Tap any iPhone search/input &amp; type on PC · ⌘V pastes · ⌘A selects all</span>
+                    </div>
+                    <form id="text-input-form" class="stack-sm">
+                      <textarea id="remote-text-input" rows="3" placeholder="Type long caption, bio, hashtags or paste straight to iPhone…"></textarea>
+                      <div class="row-gap">
+                        <button type="submit" class="btn btn-xs btn-primary">Type Keys</button>
+                        <button id="send-clipboard-btn" type="button" class="btn btn-xs btn-secondary">Send to Clipboard</button>
+                      </div>
+                    </form>
+                    <div class="key-strip">
+                      <button type="button" class="btn btn-ghost btn-xs" data-key="return">Enter</button>
+                      <button type="button" class="btn btn-ghost btn-xs" data-key="backspace">Bksp</button>
+                      <button type="button" class="btn btn-ghost btn-xs" data-key="select_all">Select All</button>
+                      <button type="button" class="btn btn-ghost btn-xs" data-key="tab">Tab</button>
+                      <button type="button" class="btn btn-ghost btn-xs" data-key="escape">Esc</button>
+                      <button type="button" class="btn btn-ghost btn-xs" data-key="up">↑</button>
+                      <button type="button" class="btn btn-ghost btn-xs" data-key="down">↓</button>
+                      <button type="button" class="btn btn-ghost btn-xs" data-key="left">←</button>
+                      <button type="button" class="btn btn-ghost btn-xs" data-key="right">→</button>
+                    </div>
+                  </div>
+
+                  <div class="tool-card">
+                    <div class="tool-card-head">
+                      <h3>Open URL on iPhone</h3>
+                    </div>
+                    <form id="open-url-form" class="row-gap">
+                      <input id="remote-url-input" type="url" placeholder="https://instagram.com/..." required>
+                      <button type="submit" class="btn btn-xs btn-secondary">Open</button>
+                    </form>
+                  </div>
+
+                  <div class="tool-card">
+                    <div class="tool-card-head">
+                      <h3>Quick Switch</h3>
+                    </div>
+                    <div id="quick-containers" class="quick-list"></div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- MULTI-PHONE WALL -->
+        <section id="wall-workspace" class="scroll-workspace" hidden>
+          <div class="view-header">
+            <div>
+              <h1>Multi-Phone Wall</h1>
+              <p class="tiny-muted">Live 1:1 touch &amp; keyboard control across all devices simultaneously.</p>
+            </div>
+            <div class="row-gap">
+              <span id="wall-count-pill" class="pill pill-accent">0 phones</span>
+              <div id="wall-cols-group" class="filter-pills" role="group" aria-label="Grid columns">
+                <button type="button" class="filter-pill is-active" data-wall-cols="auto">Auto</button>
+                <button type="button" class="filter-pill" data-wall-cols="2">2×</button>
+                <button type="button" class="filter-pill" data-wall-cols="3">3×</button>
+                <button type="button" class="filter-pill" data-wall-cols="4">4×</button>
+              </div>
+              <label class="check-row"><input id="wall-online-only" type="checkbox"> <span>Online</span></label>
+              <button id="wall-wake-all-btn" type="button" class="btn btn-secondary btn-xs">Wake All</button>
+              <button id="wall-back-btn" type="button" class="btn btn-ghost btn-xs">← Studio</button>
+            </div>
+          </div>
+          <div id="wall-grid" class="wall-grid wall-cols-auto"></div>
+        </section>
+
+        <!-- VA TEAM PANEL -->
+        <section id="va-workspace" class="scroll-workspace" hidden>
+          <div class="view-header">
+            <div>
+              <h1>VA Team &amp; Permissions</h1>
+              <p class="tiny-muted">Invite assistants by email, assign exact iPhones, and toggle permissions live.</p>
+            </div>
+            <button id="va-back-btn" type="button" class="btn btn-ghost btn-xs">← Studio</button>
+          </div>
+
+          <div id="va-invite-result" class="card invite-banner" hidden>
+            <div class="invite-banner-title">VA Invite Created</div>
+            <div class="invite-details">
+              <div><span class="muted">Email:</span> <strong id="inv-res-email"></strong></div>
+              <div><span class="muted">Code:</span> <code id="inv-res-code"></code></div>
+              <div><span class="muted">Sign-in URL:</span> <code id="inv-res-url" class="wrap-code"></code></div>
+              <div id="inv-res-mail-note" class="tiny-muted"></div>
+            </div>
+            <div class="row-gap">
+              <button id="copy-invite-link-btn" type="button" class="btn btn-xs btn-primary">Copy Link</button>
+              <button id="copy-invite-msg-btn" type="button" class="btn btn-xs btn-secondary">Copy Message</button>
+            </div>
+          </div>
+
+          <div class="va-grid">
+            <form id="va-invite-form" class="card side-box stack-md">
+              <h3>Invite New VA</h3>
+              <label class="field">
+                <span>Name</span>
+                <input id="va-new-name" type="text" placeholder="e.g. Alex (Shift 1)" required maxlength="64">
+              </label>
+              <label class="field">
+                <span>Email</span>
+                <input id="va-new-email" type="email" placeholder="alex@agency.com" required maxlength="160">
+              </label>
+              <div class="field">
+                <span>Assigned Devices</span>
+                <div id="va-phone-checkboxes" class="check-list"></div>
+              </div>
+              <div class="field">
+                <span>Permissions</span>
+                <label class="check-row"><input id="va-perm-control" type="checkbox" checked> <span>Live Screen &amp; Touch</span></label>
+                <label class="check-row"><input id="va-perm-switch" type="checkbox" checked> <span>Switch Containers &amp; Launch Apps</span></label>
+                <label class="check-row"><input id="va-perm-proxy" type="checkbox"> <span>Test &amp; Rotate Proxies</span></label>
+                <label class="check-row"><input id="va-perm-media" type="checkbox" checked> <span>Push Drive Media to Photos</span></label>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Create Invite</button>
+            </form>
+
+            <div class="card side-box">
+              <h3>Active VAs</h3>
+              <div id="va-list" class="va-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- DRIVE CONTENT LIBRARY -->
+        <section id="media-workspace" class="scroll-workspace" hidden>
+          <div class="view-header">
+            <div>
+              <h1>Content Drive</h1>
+              <p class="tiny-muted">Organize media folders and push straight into iOS Photos albums with EXIF stripped.</p>
+            </div>
+            <div class="row-gap">
+              <span id="media-storage-pill" class="pill pill-muted">Cloud Storage</span>
+              <button id="media-back-btn" type="button" class="btn btn-ghost btn-xs">← Studio</button>
+            </div>
+          </div>
+
+          <div class="media-layout">
+            <div class="card side-box stack-md">
+              <div class="media-side-head">
+                <h3>Folders</h3>
+                <button id="media-refresh-btn" type="button" class="btn btn-ghost btn-xs">Sync</button>
+              </div>
+              <form id="media-folder-form" class="row-gap">
+                <input id="media-folder-input" type="text" placeholder="New folder name…" maxlength="64" required>
+                <button type="submit" class="btn btn-xs btn-primary">+ Add</button>
+              </form>
+              <div id="media-folder-list" class="folder-list"></div>
+
+              <div class="media-jobs-box">
+                <h3>Recent Transfers</h3>
+                <div id="media-job-list" class="job-list"></div>
+              </div>
+            </div>
+
+            <div class="stack-md">
+              <div class="card media-dropzone" id="media-dropzone">
+                <div class="dropzone-inner">
+                  <div class="dropzone-title" id="media-current-folder-title">All Content</div>
+                  <div class="tiny-muted" id="media-upload-hint">Drop JPG, PNG, WEBP, HEIC, MP4 or MOV files here.</div>
+                  <div class="row-gap">
+                    <label class="btn btn-xs btn-primary file-picker-btn">
+                      <span>Upload Media</span>
+                      <input id="media-file-input" type="file" multiple accept="image/*,video/mp4,video/quicktime" hidden>
+                    </label>
+                    <button id="media-push-folder-btn" type="button" class="btn btn-xs btn-secondary">Push Folder to iPhones</button>
+                    <button id="media-push-selected-btn" type="button" class="btn btn-xs btn-primary" hidden>Push Selected (0)</button>
+                  </div>
+                  <div id="media-upload-progress" class="tiny-muted" hidden></div>
+                </div>
+              </div>
+
+              <div id="media-push-drawer" class="card push-drawer" hidden>
+                <div class="push-drawer-head">
+                  <h3>Push to iPhone Photos</h3>
+                  <button id="media-push-close" type="button" class="btn btn-ghost btn-xs">Close</button>
+                </div>
+                <form id="media-push-form" class="stack-sm">
+                  <label class="field">
+                    <span>iOS Album Name</span>
+                    <input id="media-push-album" type="text" placeholder="e.g. US Reels Week 12" maxlength="64" required>
+                  </label>
+                  <div class="field">
+                    <span>Target Devices</span>
+                    <div id="media-push-phones" class="check-list"></div>
+                  </div>
+                  <label class="check-row">
+                    <input id="media-push-strip-exif" type="checkbox" checked>
+                    <span>Strip EXIF &amp; GPS metadata before importing</span>
+                  </label>
+                  <div class="row-gap">
+                    <button id="media-push-submit" type="submit" class="btn btn-primary btn-xs">Send to Gallery</button>
+                    <span id="media-push-summary" class="tiny-muted"></span>
+                  </div>
+                </form>
+              </div>
+
+              <div id="media-file-grid" class="media-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- AI AGENT / MCP CONTROL PANEL (SQUIDDY PRO) -->
+        <section id="mcp-workspace" class="scroll-workspace" hidden>
+          <div class="view-header">
+            <div>
+              <h1>AI Agent Control (MCP)</h1>
+              <p class="tiny-muted">Connect Claude, ChatGPT, Cursor, Windsurf, n8n, or Grok agents directly to your Squiddy Pro iPhones over Streamable HTTP MCP.</p>
+            </div>
+            <div class="row-gap">
+              <span id="mcp-status-pill" class="pill pill-muted">Not Connected</span>
+              <button id="mcp-back-btn" type="button" class="btn btn-ghost btn-xs">← Studio</button>
+            </div>
+          </div>
+
+          <div id="mcp-pro-banner" class="notice-banner pro-banner" hidden>
+            <div class="pro-banner-copy">
+              <strong>Squiddy Pro Required ($15 · $10 · $8/mo per iPhone)</strong>
+              <span>Upgrade at least one linked iPhone to Squiddy Pro to generate an MCP Bearer token and control phones from Claude, ChatGPT, Cursor, n8n, or Grok.</span>
+            </div>
+            <a href="/renew?tab=pro" target="_blank" rel="noopener noreferrer" class="btn btn-xs btn-primary">Upgrade to Pro ↗</a>
+          </div>
+
+          <div id="mcp-token-reveal" class="card invite-banner" hidden>
+            <div class="invite-banner-title">New MCP Bearer Token (Shown Once)</div>
+            <p class="tiny-muted">Copy and save this token now — for your security, only its SHA-256 hash is stored and it cannot be shown again.</p>
+            <code id="mcp-revealed-token" class="wrap-code"></code>
+            <div class="row-gap">
+              <button id="mcp-copy-token-btn" type="button" class="btn btn-xs btn-primary">Copy Token</button>
+              <button id="mcp-dismiss-reveal-btn" type="button" class="btn btn-xs btn-ghost">I Saved It</button>
+            </div>
+          </div>
+
+          <div class="mcp-grid">
+            <div class="card side-box stack-md">
+              <div class="media-side-head">
+                <h3>Endpoint &amp; Access Token</h3>
+                <span id="mcp-usage-meta" class="tiny-muted"></span>
+              </div>
+
+              <div class="field">
+                <span>Streamable HTTP MCP Endpoint</span>
+                <div class="row-gap">
+                  <code id="mcp-endpoint-code" class="mcp-inline-code">https://sctweaks.com/api/mcp</code>
+                  <button id="mcp-copy-endpoint-btn" type="button" class="btn btn-xs btn-secondary">Copy</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <span>Current Token</span>
+                <div class="mcp-token-row">
+                  <code id="mcp-masked-token" class="mcp-inline-code">No active token</code>
+                  <span id="mcp-scope-pill" class="pill pill-accent">Full Control</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <span>Permission Scope</span>
+                <div id="mcp-scope-group" class="seg-tabs" role="group" aria-label="MCP permission scope">
+                  <button id="mcp-scope-full" type="button" class="seg-btn is-active" data-mcp-scope="full">Full Control (16 tools)</button>
+                  <button id="mcp-scope-readonly" type="button" class="seg-btn" data-mcp-scope="read_only">Read-Only (5 tools)</button>
+                </div>
+                <p class="tiny-muted">Built-in AI Operator Playbook (<code>squiddy://guide/playbook</code>) &amp; 4 Strategy Prompts auto-load when any AI connects — just describe your posting strategy and accounts.</p>
+              </div>
+
+              <div class="row-gap">
+                <button id="mcp-generate-btn" type="button" class="btn btn-primary btn-sm">Generate Token</button>
+                <button id="mcp-revoke-btn" type="button" class="btn btn-danger-ghost btn-sm" hidden>Revoke Token</button>
+              </div>
+            </div>
+
+            <div class="card side-box stack-md">
+              <div class="media-side-head">
+                <h3>1-Click Client Configuration</h3>
+                <button id="mcp-copy-snippet-btn" type="button" class="btn btn-xs btn-primary">Copy Config</button>
+              </div>
+              <div id="mcp-client-tabs" class="filter-pills" role="tablist" aria-label="AI client setup">
+                <button type="button" class="filter-pill is-active" data-mcp-client="json">Claude / Cursor / Antigravity</button>
+                <button type="button" class="filter-pill" data-mcp-client="http">ChatGPT / Connectors / n8n</button>
+                <button type="button" class="filter-pill" data-mcp-client="curl">Grok / cURL Test</button>
+              </div>
+              <p id="mcp-snippet-hint" class="tiny-muted"></p>
+              <pre class="mcp-pre"><code id="mcp-snippet-code"></code></pre>
+            </div>
+          </div>
+
+          <div class="card side-box stack-sm">
+            <div class="media-side-head">
+              <h3>Exposed MCP Tools</h3>
+              <span class="tiny-muted">All phone actions enforce Squiddy Pro + owner-only workspace isolation</span>
+            </div>
+            <div id="mcp-tools-list" class="mcp-tools-grid"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- SHARE LINK MODAL -->
+  <div id="share-modal" class="modal-backdrop" hidden>
+    <section class="modal-card card" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+      <div class="modal-head">
+        <div>
+          <h2 id="share-modal-title">Share Live Phone Link</h2>
+          <p id="share-modal-phone" class="tiny-muted">Create a timed link with instant revoke &amp; live kick.</p>
+        </div>
+        <button id="share-modal-close" type="button" class="btn btn-ghost btn-xs">Close</button>
+      </div>
+
+      <div id="share-created-box" class="invite-banner card" hidden>
+        <div class="invite-banner-title">Link Ready</div>
+        <code id="share-created-url" class="wrap-code"></code>
+        <div id="share-created-meta" class="tiny-muted"></div>
+        <div class="row-gap">
+          <button id="share-copy-created-btn" type="button" class="btn btn-xs btn-primary">Copy Link</button>
+          <a id="share-open-created-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-xs btn-secondary">Open</a>
+        </div>
+      </div>
+
+      <form id="share-create-form" class="stack-sm share-form">
+        <div class="share-form-row">
+          <label class="field">
+            <span>Label</span>
+            <input id="share-label-input" type="text" placeholder="e.g. VA Shift" maxlength="64">
+          </label>
+          <label class="field">
+            <span>Expires</span>
+            <select id="share-ttl-select">
+              <option value="900">15 minutes</option>
+              <option value="3600" selected>1 hour</option>
+              <option value="21600">6 hours</option>
+              <option value="86400">24 hours</option>
+              <option value="604800">7 days</option>
+              <option value="2592000">30 days</option>
+              <option value="0">Until revoked</option>
+            </select>
+          </label>
+        </div>
+        <div class="row-gap share-perms-row">
+          <label class="check-row"><input id="share-perm-control" type="checkbox" checked> <span>Touch &amp; Keyboard</span></label>
+          <label class="check-row"><input id="share-perm-switch" type="checkbox"> <span>Switch Containers</span></label>
+        </div>
+        <div class="row-gap">
+          <button id="share-create-submit" type="submit" class="btn btn-primary btn-sm">Generate Link</button>
+        </div>
+      </form>
+
+      <div class="share-list-wrap">
+        <h3>Active Links</h3>
+        <div id="share-links-list" class="share-links-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- GUEST SHARED PHONE VIEW -->
+  <div id="share-guest-view" class="app-shell" hidden>
+    <header class="topbar">
+      <div class="topbar-left">
+        <a href="/" class="topbar-brand">
+          <img src="/squiddy-icon.png" alt="Squiddy" width="26" height="26" class="brand-icon-sm">
+          <span>Squiddy Live</span>
+        </a>
+        <span id="guest-phone-name" class="pill pill-accent">Shared iPhone</span>
+        <span id="guest-share-label" class="topbar-user"></span>
+      </div>
+      <div class="topbar-right">
+        <span id="guest-expiry-pill" class="pill pill-muted">Active</span>
+      </div>
+    </header>
+
+    <main class="guest-main">
+      <div id="guest-toast-bar" class="toast" hidden></div>
+
+      <section id="guest-error-card" class="card guest-error-card" hidden>
+        <h2 id="guest-error-title">Share Link Unavailable</h2>
+        <p id="guest-error-msg" class="tiny-muted">This link has expired or been revoked by the owner.</p>
+      </section>
+
+      <div id="guest-control-layout" class="studio-shell guest-shell">
+        <div class="studio-stage">
+          <div class="stage-bar">
+            <div class="stage-status">
+              <span id="guest-stream-dot" class="status-dot"></span>
+              <span id="guest-stream-status" class="mono-num">Connecting…</span>
+            </div>
+            <div class="stage-controls">
+              <button id="guest-wake-btn" type="button" class="btn btn-xs btn-ghost">Wake</button>
+              <button id="guest-reconnect-btn" type="button" class="btn btn-xs btn-secondary">Reconnect</button>
+            </div>
+          </div>
+
+          <div class="bezel-center">
+            <div class="phone-bezel">
+              <div class="bezel-notch" aria-hidden="true"></div>
+              <div class="canvas-stage" id="guest-canvas-stage">
+                <canvas id="guest-canvas" width="360" height="780" tabindex="0" aria-label="Shared live iPhone screen"></canvas>
+                <div id="guest-canvas-overlay" class="canvas-overlay">
+                  <div class="overlay-msg" id="guest-canvas-overlay-msg">Connecting to shared iPhone…</div>
+                </div>
+                <div id="guest-tap-ripple" class="tap-ripple" hidden></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hw-dock">
+            <button type="button" class="dock-btn" data-guest-hw="home">Home</button>
+            <button type="button" class="dock-btn" data-guest-hw="app_switcher">Apps</button>
+            <button type="button" class="dock-btn" data-guest-hw="lock">Lock</button>
+            <button type="button" class="dock-btn" data-guest-hw="volume_down">Vol−</button>
+            <button type="button" class="dock-btn" data-guest-hw="volume_up">Vol+</button>
+          </div>
+        </div>
+
+        <div class="studio-inspector guest-inspector" id="guest-side">
+          <div class="inspector-body">
+            <div class="tools-stack">
+              <div class="tool-card" id="guest-kb-box">
+                <div class="tool-card-head">
+                  <h3>Keyboard &amp; Clipboard</h3>
+                  <span class="tiny-muted">Drag directly on screen · Type live</span>
+                </div>
+                <form id="guest-text-form" class="stack-sm">
+                  <textarea id="guest-text-input" rows="3" placeholder="Type text or paste clipboard to iPhone…"></textarea>
+                  <div class="row-gap">
+                    <button type="submit" class="btn btn-xs btn-primary">Type Keys</button>
+                    <button id="guest-clipboard-btn" type="button" class="btn btn-xs btn-secondary">Clipboard</button>
+                  </div>
+                </form>
+                <div class="key-strip">
+                  <button type="button" class="btn btn-ghost btn-xs" data-guest-key="return">Enter</button>
+                  <button type="button" class="btn btn-ghost btn-xs" data-guest-key="backspace">Bksp</button>
+                  <button type="button" class="btn btn-ghost btn-xs" data-guest-key="tab">Tab</button>
+                  <button type="button" class="btn btn-ghost btn-xs" data-guest-key="escape">Esc</button>
+                </div>
+              </div>
+
+              <div class="tool-card" id="guest-containers-box" hidden>
+                <div class="tool-card-head"><h3>Containers</h3></div>
+                <div id="guest-containers-list" class="quick-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/dashboard.js" defer></script>
+</body>
+</html>

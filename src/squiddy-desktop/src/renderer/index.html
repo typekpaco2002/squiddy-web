@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none';" />
+  <title>Squiddy Desktop — 1-Click Jailbreak &amp; Fleet Studio</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- FULL-WINDOW LICENSE ACCESS KEY GATE (shown until valid Squiddy key or VA login) -->
+  <section class="auth-gate" id="auth-gate">
+    <div class="auth-drag"></div>
+    <div class="auth-card">
+      <div class="auth-brand">
+        <img class="auth-icon" src="../../assets/squiddy-icon.png" alt="Squiddy" />
+        <div>
+          <span class="badge badge-purple">Squiddy Desktop · v1.2</span>
+          <h1>Sign In to Squiddy Desktop</h1>
+        </div>
+      </div>
+      <p class="muted auth-sub">
+        Owners sign in with their Squiddy License Key (works across multiple PCs &amp; Macs — only the iOS app is bound to 1 iPhone). Invited VAs sign in with their Email &amp; Password.
+      </p>
+
+      <div class="auth-tabs" role="tablist">
+        <button class="auth-tab active" id="auth-tab-owner" type="button" role="tab" aria-selected="true">Owner Login (License)</button>
+        <button class="auth-tab" id="auth-tab-va" type="button" role="tab" aria-selected="false">VA Login (Email)</button>
+      </div>
+
+      <form class="auth-form" id="auth-owner-form" autocomplete="off">
+        <div class="field-group">
+          <label for="auth-key-input">Squiddy Access Key</label>
+          <input id="auth-key-input" class="input-text input-mono" type="text" placeholder="SBX-XXXX-XXXX-XXXX-XXXX" required spellcheck="false" autocomplete="off" />
+        </div>
+        <button class="btn btn-primary btn-lg btn-block" id="btn-auth-owner" type="submit">⚡ Activate Squiddy Desktop</button>
+      </form>
+
+      <form class="auth-form" id="auth-va-form" hidden autocomplete="off">
+        <div class="field-group">
+          <label for="auth-va-email">Invited VA Email</label>
+          <input id="auth-va-email" class="input-text" type="email" placeholder="va@agency.com" required autocomplete="email" />
+        </div>
+        <div class="field-group">
+          <label for="auth-va-code" id="auth-va-cred-label">Password (or First-Time Invite Code)</label>
+          <input id="auth-va-code" class="input-text" type="password" placeholder="Your password or VA-XXXX-XXXX" required spellcheck="false" autocomplete="current-password" />
+        </div>
+        <div id="auth-va-setup-box" hidden>
+          <p class="muted" style="margin: 4px 0 8px;">First-time sign-in verified! Choose your own personal password (min. 8 characters) to use from now on:</p>
+          <div class="field-group">
+            <label for="auth-va-new-pw">Create Password</label>
+            <input id="auth-va-new-pw" class="input-text" type="password" placeholder="Min. 8 characters" minlength="8" autocomplete="new-password" />
+          </div>
+          <div class="field-group">
+            <label for="auth-va-confirm-pw">Confirm Password</label>
+            <input id="auth-va-confirm-pw" class="input-text" type="password" placeholder="Re-enter password" minlength="8" autocomplete="new-password" />
+          </div>
+        </div>
+        <button class="btn btn-primary btn-lg btn-block" id="btn-auth-va" type="submit">Sign in as VA</button>
+      </form>
+
+      <p class="auth-status" id="auth-checking" hidden>Checking saved Squiddy session...</p>
+      <p class="error-text" id="auth-error" hidden></p>
+
+      <div class="auth-footer">
+        <button class="link-btn" id="btn-auth-buy" type="button">Don't have a key? Get Squiddy →</button>
+        <button class="link-btn" id="btn-auth-support" type="button">Support @sctweaksinfo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN AUTHENTICATED APP SHELL -->
+  <div class="app-shell" id="app-shell" hidden>
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-drag"></div>
+      <div class="brand">
+        <img class="brand-icon" src="../../assets/squiddy-icon.png" alt="Squiddy" />
+        <div class="brand-copy">
+          <div class="brand-name">Squiddy Desktop</div>
+          <div class="brand-sub" id="app-meta">v1.1 · Mac &amp; Windows</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Main Navigation">
+        <button class="nav-btn active" data-tab="jailbreak" type="button">
+          <span class="nav-dot" aria-hidden="true">⚡</span>
+          <span>1-Click Jailbreak</span>
+        </button>
+        <button class="nav-btn" data-tab="dashboard" type="button">
+          <span class="nav-dot" aria-hidden="true">📱</span>
+          <span>Fleet Studio</span>
+          <span class="nav-pro-pill" id="nav-pro-lock" hidden>PRO 🔒</span>
+        </button>
+        <button class="nav-btn" data-tab="devices" type="button">
+          <span class="nav-dot" aria-hidden="true">🔌</span>
+          <span>Connected iPhones</span>
+          <span class="nav-badge" id="nav-dev-count">0</span>
+        </button>
+        <button class="nav-btn" data-tab="guides" type="button">
+          <span class="nav-dot" aria-hidden="true">🎬</span>
+          <span>Video Guides</span>
+        </button>
+      </nav>
+
+      <!-- Pro Upgrade Sidebar Callout (only shown on Standard tier) -->
+      <div class="sidebar-pro-card" id="sidebar-pro-card" hidden>
+        <div class="sidebar-pro-top">
+          <span class="badge badge-amber">Squiddy Standard</span>
+        </div>
+        <p class="sidebar-pro-copy">Unlock 45fps PC Studio, 0ms USB Control, Multi-Wall, Cloud Transfer &amp; AI/MCP.</p>
+        <button class="btn btn-primary btn-sm btn-block" id="btn-sidebar-upgrade" type="button">⚡ Upgrade to Pro</button>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="driver-alert" id="win-driver-alert" hidden>
+          <div class="driver-title">Apple USB Driver Needed</div>
+          <p class="driver-text">Windows needs Apple Devices / iTunes installed to detect iPhones over USB.</p>
+          <button class="btn btn-amber btn-sm btn-block" id="btn-install-apple-driver" type="button">Install Apple USB Driver</button>
+        </div>
+
+        <div class="account-box">
+          <div class="account-row">
+            <div class="account-info">
+              <div class="account-name" id="acct-label">Licensed</div>
+              <div class="account-tier" id="acct-tier">Standard</div>
+            </div>
+            <button class="icon-btn" id="btn-acct-refresh" type="button" title="Refresh license &amp; Pro status">↻</button>
+            <button class="icon-btn" id="btn-acct-logout" type="button" title="Sign out">⏻</button>
+          </div>
+        </div>
+
+        <button class="support-link" id="btn-support-tg" type="button">
+          Need help? <strong>@sctweaksinfo</strong>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Right Column -->
+    <div class="main-col">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="usb-pill" id="usb-status-pill">
+            <span class="status-dot" id="usb-status-dot"></span>
+            <span id="usb-status-text">Plug in an iPhone via USB...</span>
+          </div>
+          <span class="usb-mode-pill" id="usb-mode-pill" hidden></span>
+        </div>
+
+        <div class="topbar-right">
+          <div class="webview-controls" id="webview-controls" hidden>
+            <button class="btn btn-ghost btn-sm" id="btn-wv-back" type="button">← Back</button>
+            <button class="btn btn-ghost btn-sm" id="btn-wv-reload" type="button">↻ Reload</button>
+            <button class="btn btn-ghost btn-sm" id="btn-wv-home" type="button">Dashboard</button>
+            <button class="btn btn-ghost btn-sm" id="btn-wv-ext" type="button">Open in Browser</button>
+          </div>
+          <div class="usb-studio-controls" id="usb-studio-controls" hidden>
+            <span class="pill-live">⚡ DIRECT USB TURBO · 0ms</span>
+            <button class="btn btn-ghost btn-sm" id="btn-usb-reload" type="button">↻ Reload</button>
+            <button class="btn btn-primary btn-sm" id="btn-usb-exit" type="button">← Back to Devices</button>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="btn-refresh-usb" type="button">↻ Scan USB</button>
+        </div>
+      </header>
+
+      <!-- Native Content Workspace -->
+      <main class="workspace" id="native-workspace">
+
+        <!-- TAB 1: 1-CLICK JAILBREAK NPC WIZARD -->
+        <section class="page active" id="page-jailbreak">
+          <div class="hero-card" id="jb-hero">
+            <div class="hero-left">
+              <div class="badge" id="jb-hero-badge">Plug &amp; Play Auto-Detect</div>
+              <h1 id="jb-hero-title">Plug in your iPhone to start</h1>
+              <p class="hero-desc" id="jb-hero-desc">
+                Connect any iPhone with a USB cable, unlock the screen, and tap <strong>Trust</strong>.
+                Squiddy Desktop automatically detects your model &amp; iOS version and walks you through the easiest path — zero terminal commands.
+              </p>
+              <div class="hero-actions" id="jb-hero-actions"></div>
+            </div>
+            <div class="hero-visual">
+              <div class="mini-phone" id="hero-phone-visual">
+                <div class="mini-notch"></div>
+                <div class="mini-screen">
+                  <div class="mini-icon">🔌</div>
+                  <div class="mini-label" id="hero-phone-label">Waiting for USB</div>
+                  <div class="mini-sub" id="hero-phone-sub">iPhone 8 / X / XS – 14</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <h2>Choose Your Setup Method</h2>
+            <span class="muted">We auto-select the best match when your iPhone is plugged in</span>
+          </div>
+          <div class="method-grid" id="method-grid">
+            <button class="method-card" data-method="palerain-mac" type="button">
+              <div class="method-top">
+                <span class="method-tag tag-purple">macOS · 1-Click</span>
+                <span class="method-os">iPhone 8 / X</span>
+              </div>
+              <h3>Visual palera1n (Mac)</h3>
+              <p>Built-in palera1n v2.4 with animated 2-button countdown. Zero terminal commands.</p>
+            </button>
+
+            <button class="method-card" data-method="palerain-win-usb" type="button">
+              <div class="method-top">
+                <span class="method-tag tag-blue">Windows · Boot USB</span>
+                <span class="method-os">iPhone 8 / X</span>
+              </div>
+              <h3>1-Click Boot USB (Windows)</h3>
+              <p>Turns any 1 GB+ USB stick into a Squiddy Jailbreak USB in 1 click (replaces Rufus/Etcher).</p>
+            </button>
+
+            <button class="method-card" data-method="dopamine-sideload" type="button">
+              <div class="method-top">
+                <span class="method-tag tag-green">Mac &amp; Windows</span>
+                <span class="method-os">iPhone XS – 14</span>
+              </div>
+              <h3>Dopamine + TrollStore</h3>
+              <p>No DFU buttons, no USB reboot. Permanent TrollStore + Dopamine directly from Mac or Windows.</p>
+            </button>
+
+            <button class="method-card" data-method="install-squiddy" type="button">
+              <div class="method-top">
+                <span class="method-tag tag-amber">Already Jailbroken</span>
+                <span class="method-os">Sileo 1-Tap</span>
+              </div>
+              <h3>Install Squiddy (1-Tap QR)</h3>
+              <p>Already have Sileo? Scan our QR code on your iPhone to add the exact Squiddy repo in 1 tap.</p>
+            </button>
+          </div>
+
+          <!-- ACTIVE WIZARD PANEL A: macOS VISUAL PALERA1N -->
+          <div class="wizard-panel" id="panel-palerain-mac" hidden>
+            <div class="wizard-header">
+              <div>
+                <span class="badge badge-purple">palera1n v2.4 · Rootless · Built-In</span>
+                <h2>1-Click iPhone 8 / X Jailbreak (macOS)</h2>
+              </div>
+              <div class="wizard-header-actions">
+                <button class="btn btn-ghost btn-sm" id="btn-palerain-cancel" type="button" hidden>Cancel</button>
+              </div>
+            </div>
+
+            <div class="palerain-stage">
+              <div class="dfu-phone-wrap">
+                <div class="dfu-phone">
+                  <div class="dfu-btn dfu-vol-up"></div>
+                  <div class="dfu-btn dfu-vol-down" id="dfu-btn-vol"><span>VOL −</span></div>
+                  <div class="dfu-btn dfu-side" id="dfu-btn-side"><span>POWER</span></div>
+                  <div class="dfu-screen">
+                    <div class="dfu-countdown" id="dfu-countdown">✓</div>
+                    <div class="dfu-mode-badge" id="dfu-hw-mode">USB Ready</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dfu-info">
+                <div class="progress-track">
+                  <div class="progress-fill" id="palerain-progress"></div>
+                </div>
+                <h3 id="palerain-headline">Plug in your iPhone 8 / X and click Start</h3>
+                <p id="palerain-instruction">
+                  Tip: Use a regular <strong>USB-A to Lightning</strong> cable if you have one (it enters DFU mode much more reliably than USB-C to Lightning).
+                  Remove any screen passcode on iPhone X before jailbreaking.
+                </p>
+
+                <div class="wizard-cta-row">
+                  <button class="btn btn-primary btn-lg" id="btn-palerain-start" type="button">⚡ Start 1-Click Jailbreak</button>
+                  <button class="btn btn-amber btn-lg" id="btn-palerain-enter" type="button" hidden>▶ I'm Ready — Start 2-Button Countdown</button>
+                  <button class="btn btn-green btn-lg" id="btn-palerain-next-squiddy" type="button" hidden>Next: Install Squiddy →</button>
+                </div>
+
+                <details class="tech-log-box">
+                  <summary>Advanced options &amp; technical log</summary>
+                  <div class="adv-row">
+                    <button class="btn btn-ghost btn-sm" id="btn-palerain-safemode" type="button">Boot Safe Mode (-s)</button>
+                    <button class="btn btn-ghost btn-sm" id="btn-palerain-revert" type="button">Remove Jailbreak (--force-revert)</button>
+                  </div>
+                  <pre class="tech-log" id="palerain-log"></pre>
+                </details>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACTIVE WIZARD PANEL B: WINDOWS 1-CLICK BOOT USB CREATOR -->
+          <div class="wizard-panel" id="panel-palerain-win-usb" hidden>
+            <div class="wizard-header">
+              <div>
+                <span class="badge badge-blue">palen1x v2.4 · 1-Click Windows USB Creator</span>
+                <h2>Create Squiddy Jailbreak Boot USB (Windows)</h2>
+              </div>
+              <button class="btn btn-ghost btn-sm" id="btn-usb-drives-refresh" type="button">↻ Refresh USB Sticks</button>
+            </div>
+
+            <div class="two-col">
+              <div class="card-inner">
+                <h3>Step 1 — Pick Your Blank USB Flash Drive</h3>
+                <p class="muted">
+                  Only safe removable USB sticks are listed below — your Windows C: drive can never be touched.
+                  Any 1 GB+ USB stick works (~10 seconds to create).
+                </p>
+                <div class="field-group">
+                  <label for="win-usb-select">Removable USB Stick</label>
+                  <select id="win-usb-select" class="input-select"></select>
+                </div>
+
+                <div class="progress-track" id="win-usb-progress-wrap" hidden>
+                  <div class="progress-fill" id="win-usb-progress"></div>
+                </div>
+                <p class="status-line" id="win-usb-status"></p>
+
+                <div class="wizard-cta-row">
+                  <button class="btn btn-primary btn-lg" id="btn-win-usb-flash" type="button">⚡ Create Squiddy Jailbreak USB</button>
+                  <button class="btn btn-amber btn-lg" id="btn-win-usb-reboot" type="button" hidden>↻ Restart PC into Boot Menu</button>
+                </div>
+              </div>
+
+              <div class="card-inner qr-side">
+                <h3>Step 2 — Keep Guide on Your Phone</h3>
+                <p class="muted">Scan with any phone so you have the 3-step picture guide while your Windows PC restarts into the Squiddy USB.</p>
+                <img class="qr-img" id="qr-palen1x-guide" alt="Scan for Windows palen1x guide" />
+                <div class="mini-steps">
+                  <div><strong>1.</strong> Restart PC → pick your USB stick in Boot Menu</div>
+                  <div><strong>2.</strong> Select <strong>palera1n → Start</strong> (Rootless)</div>
+                  <div><strong>3.</strong> Hold buttons with the timer → open palera1n app → install Sileo!</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACTIVE WIZARD PANEL C: MAC & WINDOWS DOPAMINE + TROLLSTORE -->
+          <div class="wizard-panel" id="panel-dopamine-sideload" hidden>
+            <div class="wizard-header">
+              <div>
+                <span class="badge badge-green">Dopamine 3.0.13 + TrollInstallerX · Mac &amp; Windows</span>
+                <h2>1-Click Dopamine Jailbreak (iPhone XS – 14)</h2>
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div class="card-inner">
+                <h3>Step 1 — Launch 1-Click Sideloader</h3>
+                <p class="muted">
+                  Zero DFU buttons, zero USB reboot. Squiddy Desktop downloads the verified official IPA + Impactor sideloader automatically and opens them side-by-side.
+                </p>
+
+                <div class="toggle-pills">
+                  <button class="pill-choice active" id="dop-mode-troll" type="button">
+                    <strong>Permanent TrollStore + Dopamine</strong>
+                    <span>Best for iOS 15.0 – 16.6.1 (never expires!)</span>
+                  </button>
+                  <button class="pill-choice" id="dop-mode-direct" type="button">
+                    <strong>Direct Dopamine 3 IPA</strong>
+                    <span>For iOS 16.6.2 – 17.3.1 / A12–13 iOS 18</span>
+                  </button>
+                </div>
+
+                <div class="progress-track" id="dopamine-progress-wrap" hidden>
+                  <div class="progress-fill" id="dopamine-progress"></div>
+                </div>
+                <p class="status-line" id="dopamine-status"></p>
+
+                <div class="wizard-cta-row">
+                  <button class="btn btn-primary btn-lg" id="btn-dopamine-start" type="button">⚡ Download &amp; Open Sideloader</button>
+                  <button class="btn btn-ghost" id="btn-dopamine-reveal" type="button" hidden>Show IPA Folder</button>
+                </div>
+
+                <ol class="npc-steps">
+                  <li>Sign in with any free Apple ID inside <strong>Impactor</strong> (2FA works automatically).</li>
+                  <li>Select the highlighted <strong>.ipa</strong> file and click <strong>Install</strong>.</li>
+                  <li>On iPhone: <em>Settings → General → VPN &amp; Device Management → Trust</em>, open the app, install TrollStore / Dopamine, and tap <strong>Jailbreak</strong>!</li>
+                </ol>
+              </div>
+
+              <div class="card-inner qr-side">
+                <h3>Step 2 — 1-Tap Phone Setup &amp; Squiddy</h3>
+                <p class="muted">Once Dopamine finishes jailbreaking (or to download <code>Dopamine.tipa</code> directly into TrollStore on your iPhone), scan this QR:</p>
+                <img class="qr-img" id="qr-dopamine-jb" alt="Scan on iPhone for Dopamine setup" />
+                <button class="btn btn-green btn-block" id="btn-dopamine-next-squiddy" type="button">I'm Jailbroken — Install Squiddy →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACTIVE WIZARD PANEL D: ALREADY JAILBROKEN -> INSTALL SQUIDDY -->
+          <div class="wizard-panel" id="panel-install-squiddy" hidden>
+            <div class="wizard-header">
+              <div>
+                <span class="badge badge-amber">Final Step · 30 Seconds</span>
+                <h2>Install Squiddy on Your Jailbroken iPhone</h2>
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div class="card-inner">
+                <h3>Pick Your Jailbreak Edition</h3>
+                <div class="toggle-pills">
+                  <button class="pill-choice active" id="sq-ed-palerain" type="button">
+                    <strong>palera1n Edition</strong>
+                    <span>iPhone 8 / 8 Plus / X · sctweaks.com/repo/</span>
+                  </button>
+                  <button class="pill-choice" id="sq-ed-dopamine" type="button">
+                    <strong>Dopamine Edition</strong>
+                    <span>iPhone XS – 14 · sctweaks.com/repo-dopamine/</span>
+                  </button>
+                </div>
+
+                <ol class="npc-steps">
+                  <li>Point your iPhone Camera at the QR code on the right and tap the Safari link.</li>
+                  <li>Tap <strong>Add to Sileo</strong> → confirm adding the source.</li>
+                  <li>Search <strong>Squiddy</strong> → tap <strong>Get → Confirm → Respring</strong>.</li>
+                  <li>Open Squiddy on your iPhone, enter your license key, and turn on <strong>PC Remote</strong> to control it right inside this app!</li>
+                </ol>
+
+                <div class="wizard-cta-row">
+                  <button class="btn btn-primary" id="btn-open-dashboard-after-jb" type="button">Open Studio &amp; Dashboard →</button>
+                </div>
+              </div>
+
+              <div class="card-inner qr-side">
+                <h3 id="sq-qr-title">Scan with iPhone Camera</h3>
+                <p class="muted" id="sq-qr-url">https://sctweaks.com/jb?edition=palerain</p>
+                <img class="qr-img" id="qr-install-squiddy" alt="Scan to install Squiddy in Sileo" />
+                <button class="btn btn-ghost btn-sm" id="btn-copy-jb-link" type="button">Copy 1-Tap Setup Link</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: CONNECTED USB IPHONES & DIRECT USB TURBO -->
+        <section class="page" id="page-devices">
+          <div class="section-head">
+            <div>
+              <h1>Connected USB iPhones</h1>
+              <p class="muted">Plug in one or multiple iPhones via USB for instant compatibility checks and 0ms Direct USB Remote Control.</p>
+            </div>
+            <button class="btn btn-primary" id="btn-devices-rescan" type="button">↻ Rescan USB</button>
+          </div>
+
+          <div class="devices-list" id="devices-list"></div>
+        </section>
+
+        <!-- TAB 3: SQUIDDY PRO UPGRADE PAYWALL (shown when Standard user clicks Pro feature) -->
+        <section class="page" id="page-upgrade">
+          <div class="pro-hero">
+            <span class="badge badge-amber">🔒 Squiddy Pro Feature</span>
+            <h1>Upgrade to Squiddy Pro to Unlock Fleet Studio</h1>
+            <p class="pro-lead" id="pro-hero-lead">
+              Your base Squiddy iPhone app &amp; 1-Click Jailbreak Wizard stay 100% active on Standard. Add Squiddy Pro to unlock remote control, cloud transfers, team delegation &amp; AI automation right inside this app:
+            </p>
+
+            <div class="pro-features-grid">
+              <div class="pro-feat">
+                <div class="pro-feat-ico">⚡</div>
+                <h3>45 FPS Studio &amp; 0ms USB Control</h3>
+                <p>Control your iPhones smoothly from PC/Mac over global Cloudflare Edge or directly over your USB cable with zero Wi-Fi lag.</p>
+              </div>
+              <div class="pro-feat">
+                <div class="pro-feat-ico">🖥️</div>
+                <h3>Multi-Wall Fleet View</h3>
+                <p>Run and control multiple iPhones side-by-side on one screen — built for high-volume agencies &amp; VAs.</p>
+              </div>
+              <div class="pro-feat">
+                <div class="pro-feat-ico">☁️</div>
+                <h3>Cloud Container Transfer</h3>
+                <p>Encrypt &amp; transfer complete isolated IG, TikTok, Threads &amp; X containers between iPhones in minutes without re-logging.</p>
+              </div>
+              <div class="pro-feat">
+                <div class="pro-feat-ico">📂</div>
+                <h3>Media Drive &amp; Gallery Push</h3>
+                <p>Organize reels &amp; photos in folders on PC and push them straight into your iPhone Photos library.</p>
+              </div>
+              <div class="pro-feat">
+                <div class="pro-feat-ico">👥</div>
+                <h3>VA Team &amp; Expiring Share Links</h3>
+                <p>Invite VAs with per-phone permissions or generate timed share links without ever exposing your license key.</p>
+              </div>
+              <div class="pro-feat">
+                <div class="pro-feat-ico">🤖</div>
+                <h3>AI / MCP Agent Control</h3>
+                <p>Connect Claude, ChatGPT, Grok, or n8n directly to your iPhones to automate posting and container switching.</p>
+              </div>
+            </div>
+
+            <!-- In-App Upgrade Checkout Box -->
+            <div class="pro-checkout-box" id="pro-checkout-owner">
+              <div class="pro-price-head">
+                <div>
+                  <div class="pro-price-big" id="pro-price-big">$15<span>/mo</span></div>
+                  <div class="muted" id="pro-price-tiers">Volume pricing: $15/mo (1 phone) · $10/mo (2–10) · $8/mo (11+)</div>
+                </div>
+                <div class="field-group pro-dur-group">
+                  <label for="pro-months-select">Billing Term</label>
+                  <select id="pro-months-select" class="input-select">
+                    <option value="1">1 Month (Auto-Renew)</option>
+                    <option value="3">3 Months (One-Time)</option>
+                    <option value="6">6 Months (One-Time)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="wizard-cta-row">
+                <button class="btn btn-primary btn-lg" id="btn-upgrade-stripe" type="button">⚡ Upgrade Now — Card / Apple Pay ↗</button>
+                <button class="btn btn-ghost btn-lg" id="btn-upgrade-crypto" type="button">Upgrade with Crypto ↗</button>
+                <button class="btn btn-green" id="btn-upgrade-recheck" type="button">↻ I Completed Payment — Unlock Pro</button>
+              </div>
+              <p class="status-line" id="pro-upgrade-status"></p>
+            </div>
+
+            <div class="pro-va-notice" id="pro-checkout-va" hidden>
+              <strong>Signed in as VA:</strong> This workspace is currently on Squiddy Standard. Ask your workspace owner to upgrade to Squiddy Pro to unlock PC Studio &amp; Remote Control.
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: WEBVIEW LOADING PLACEHOLDER (covered cleanly by Electron WebContentsView) -->
+        <section class="page" id="page-webview-placeholder">
+          <div class="wv-loading">
+            <div class="spinner"></div>
+            <p id="wv-loading-text">Loading Squiddy Studio...</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Clean Modal for USB Turbo Token Entry -->
+  <div class="modal-backdrop" id="token-modal" hidden>
+    <div class="modal-card">
+      <h3>⚡ Connect Direct USB Turbo (0ms)</h3>
+      <p class="muted" id="token-modal-desc">
+        Open <strong>Squiddy → PC Remote</strong> on your iPhone (or copy the LAN/USB token from your Dashboard), paste it once below, and Squiddy Desktop will stream directly over your USB cable with zero Wi-Fi lag.
+      </p>
+      <div class="field-group">
+        <label for="token-input">Phone LAN / USB Token (or full LAN URL)</label>
+        <input id="token-input" class="input-text" type="text" placeholder="e.g. 32-character hex token from Squiddy" autocomplete="off" />
+      </div>
+      <p class="error-text" id="token-error" hidden></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="btn-token-cancel" type="button">Cancel</button>
+        <button class="btn btn-primary" id="btn-token-connect" type="button">⚡ Launch USB Studio</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./renderer.js"></script>
+</body>
+</html>
